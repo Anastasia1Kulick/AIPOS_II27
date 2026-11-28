@@ -241,56 +241,54 @@ Nmap done: 1 IP address (1 host up) scanned in 226.56 seconds
 
 ### 5.1 Определите, защищен ли хост межсетевым экраном
 
-Команда: `sudo nmap -sA <IP_хоста>`
+Команда: `sudo nmap -sA -T4 --max-retries 1 --host-timeout 5m -n <target_ip>`
 
 Результат для №2:
 ```
-Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-19 02:16 +03
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 20:20 +0300
 Nmap scan report for scanme.nmap.org (45.33.32.156)
-Host is up (0.29s latency).
+Host is up (0.20s latency).
 Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
 All 1000 scanned ports on scanme.nmap.org (45.33.32.156) are in ignored states.
 Not shown: 1000 filtered tcp ports (no-response)
 
-Nmap done: 1 IP address (1 host up) scanned in 296.33 seconds
+Nmap done: 1 IP address (1 host up) scanned in 201.29 seconds
 ```
 
 Результат для №3:
 ```
-Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-19 02:20 +03
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 20:24 +0300
 Nmap scan report for localhost (127.0.0.1)
-Host is up (0.0000020s latency).
+Host is up (0.000022s latency).
+Other addresses for localhost (not scanned): ::1
 All 1000 scanned ports on localhost (127.0.0.1) are in ignored states.
 Not shown: 1000 unfiltered tcp ports (reset)
 
-Nmap done: 1 IP address (1 host up) scanned in 0.04 seconds
+Nmap done: 1 IP address (1 host up) scanned in 0.03 seconds
 ```
 
 Результат для №4:
 ```
-Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-19 02:20 +03
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 20:24 +0300
+Warning: 192.168.100.1 giving up on port because retransmission cap hit (1).
 Nmap scan report for 192.168.100.1
-Host is up (0.015s latency).
-Not shown: 996 unfiltered tcp ports (reset)
-PORT   STATE    SERVICE
-21/tcp filtered ftp
-22/tcp filtered ssh
-23/tcp filtered telnet
-80/tcp filtered http
+Host is up (0.022s latency).
+All 1000 scanned ports on 192.168.100.1 are in ignored states.
+Not shown: 965 unfiltered tcp ports (reset), 35 filtered tcp ports (no-response)
 MAC Address: 60:F1:8A:47:89:9C (Huawei Technologies)
 
-Nmap scan report for 192.168.100.46
-Host is up (0.011s latency).
-All 1000 scanned ports on 192.168.100.46 are in ignored states.
-Not shown: 1000 unfiltered tcp ports (reset)
-MAC Address: CA:29:D9:71:05:27 (Unknown)
-
 Nmap scan report for 192.168.100.30
-Host is up (0.0000030s latency).
+Host is up (0.12s latency).
 All 1000 scanned ports on 192.168.100.30 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+MAC Address: 10:6F:D9:51:BC:59 (Cloud Network Technology Singapore PTE.)
+
+Nmap scan report for 192.168.100.62
+Host is up (0.000017s latency).
+All 1000 scanned ports on 192.168.100.62 are in ignored states.
 Not shown: 1000 unfiltered tcp ports (reset)
 
-Nmap done: 256 IP addresses (3 hosts up) scanned in 40.54 seconds
+Nmap done: 256 IP addresses (3 hosts up) scanned in 22.72 seconds
 ```
 
 Результат для №5:
@@ -300,7 +298,7 @@ Nmap done: 256 IP addresses (3 hosts up) scanned in 40.54 seconds
 
 ### 5.2 Определите поддерживаемые протоколы.
 
-Команда: `sudo nmap -sO <IP_хоста>`
+Команда: `sudo nmap -sO -T4 --max-retries 1 --host-timeout 3m -n <target_ip>`
 
 Результат для №2:
 ```
@@ -379,21 +377,53 @@ nmap: protocols.cc:193: const nprotoent* nmap_getprotbynum(int): Assertion `num 
 
 ### 5.3 Выберите оптимальный метод сканирования портов, чтобы избежать обнаружения. Определите открытые и фильтрованные порты и по возможности версии служб. При необходимости используйте RPC-сканирование.
 
-Команда: `sudo nmap -sV -p- -T2 <IP_хоста>`
+Команда: `sudo nmap -sF -T3 --max-retries 1 --host-timeout 10m -n <target_ip>`
 
 Результат для №2:
 ```
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 20:10 +0300
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up (0.20s latency).
+Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
+All 1000 scanned ports on scanme.nmap.org (45.33.32.156) are in ignored states.
+Not shown: 1000 open|filtered tcp ports (no-response)
 
+Nmap done: 1 IP address (1 host up) scanned in 201.32 seconds
 ```
 
 Результат для №3:
 ```
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 20:13 +0300
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.00021s latency).
+Other addresses for localhost (not scanned): ::1
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE         SERVICE
+5000/tcp open|filtered upnp
+7000/tcp open|filtered afs3-fileserver
+8443/tcp open|filtered https-alt
 
+Nmap done: 1 IP address (1 host up) scanned in 1.50 seconds
 ```
 
 Результат для №4:
 ```
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 20:14 +0300
+Nmap scan report for 192.168.100.1
+Host is up (0.019s latency).
+All 1000 scanned ports on 192.168.100.1 are in ignored states.
+Not shown: 1000 open|filtered tcp ports (no-response)
+MAC Address: 60:F1:8A:47:89:9C (Huawei Technologies)
 
+Nmap scan report for 192.168.100.62
+Host is up (0.000015s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE         SERVICE
+5000/tcp open|filtered upnp
+7000/tcp open|filtered afs3-fileserver
+8443/tcp open|filtered https-alt
+
+Nmap done: 256 IP addresses (2 hosts up) scanned in 25.63 seconds
 ```
 
 Результат для №5:
@@ -403,7 +433,7 @@ nmap: protocols.cc:193: const nprotoent* nmap_getprotbynum(int): Assertion `num 
 
 ### 5.4 Определите операционную систему.
 
-Команда: `sudo nmap -O <IP_хоста>`
+Команда: `sudo nmap -O --osscan-limit -T4 --max-retries 1 --host-timeout 10m -n <target_ip>`
 
 Результат для №2:
 ```
