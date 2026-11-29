@@ -1,8 +1,0 @@
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/CMakeFiles/edit_cache.dir
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/CMakeFiles/rebuild_cache.dir
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_client/CMakeFiles/udp_client.dir
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_client/CMakeFiles/edit_cache.dir
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_client/CMakeFiles/rebuild_cache.dir
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_server/CMakeFiles/udp_server.dir
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_server/CMakeFiles/edit_cache.dir
-C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_server/CMakeFiles/rebuild_cache.dir

@@ -1,9 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/cmake_install.cmake",
-		"C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_client/cmake_install.cmake",
-		"C:/Users/nagib/OneDrive/Desktop/AIPOS/AIPOS_II27/reports/Hotenko/lab2/build/src/udp_server/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
