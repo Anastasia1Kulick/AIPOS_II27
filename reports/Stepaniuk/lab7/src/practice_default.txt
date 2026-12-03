@@ -1,0 +1,6 @@
+# lab-6a default route
+
+R3:
+ip route 0.0.0.0 0.0.0.0 FastEthernet0/0
+router rip
+ default-information originate
