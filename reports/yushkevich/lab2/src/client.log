@@ -1,0 +1,424 @@
+[2026-10-12 09-40-37] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 09-40-37] INFO: Connected: /127.0.0.1:36306 -> /127.0.0.1:6666
+[2026-10-12 09-40-45] INFO: Sent to server: "fefwfwfwefwf"
+[2026-10-12 09-40-45] INFO: Received from server: "Echo: fefwfwfwefwf"
+[2026-10-12 09-40-51] INFO: Sent to server: "fwfewfe"
+[2026-10-12 09-40-51] INFO: Received from server: "Echo: fwfewfe"
+[2026-10-12 09-40-57] INFO: Sent to server: "~"
+[2026-10-12 09-40-57] INFO: Received from server: "Echo: ~"
+[2026-10-12 09-40-59] INFO: Sent to server: ""
+[2026-10-12 09-40-59] INFO: Sent to server: ""
+[2026-10-12 09-41-00] INFO: Sent to server: ""
+[2026-10-12 09-41-17] INFO: Sent to server: "load fname.txt~"
+[2026-10-12 09-41-17] INFO: Received from server: "Error: File "fname.txt~" doesn't exist"
+[2026-10-12 09-41-17] INFO: Server broke the connection
+[2026-10-12 09-41-22] INFO: Sent to server: "e"
+[2026-10-12 09-41-22] INFO: Close connection
+[2026-10-12 09-43-42] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 09-43-42] INFO: Connected: /127.0.0.1:54303 -> /127.0.0.1:6666
+[2026-10-12 09-43-56] INFO: Received from server: "File begun: test.txt"
+[2026-10-12 09-43-56] INFO: Sent to server: "load test.txt"
+[2026-10-12 09-43-56] INFO: Received from server: "la finale"
+[2026-10-12 09-43-56] INFO: Received from server: "ahdbvjnzmdfvsd,fvvd"
+[2026-10-12 09-43-56] INFO: Received from server: "vvkmdfvkfmvkldfmvd"
+[2026-10-12 09-43-56] INFO: Received from server: "vdfmvldfvldfvd"
+[2026-10-12 09-43-56] INFO: Received from server: "vmdkfvmd"
+[2026-10-12 09-43-56] INFO: Received from server: "We're no strangers to love"
+[2026-10-12 09-43-56] INFO: Received from server: "You know the rules and so do I"
+[2026-10-12 09-43-56] INFO: Received from server: "A full commitment's what I'm thinking of"
+[2026-10-12 09-43-56] INFO: Received from server: "You wouldn't get this from any other guy"
+[2026-10-12 09-43-56] INFO: Received from server: "I just wanna tell you how I'm feeling"
+[2026-10-12 09-43-56] INFO: Received from server: "Gotta make you understand"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Received from server: "We've known each other for so long"
+[2026-10-12 09-43-56] INFO: Received from server: "Your heart's been aching, but you're too shy to say it"
+[2026-10-12 09-43-56] INFO: Received from server: "Inside, we both know what's been going on"
+[2026-10-12 09-43-56] INFO: Received from server: "We know the game, and we're gonna play it"
+[2026-10-12 09-43-56] INFO: Received from server: "And if you ask me how I'm feeling"
+[2026-10-12 09-43-56] INFO: Received from server: "Don't tell me you're too blind to see"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Received from server: "Ooh (Give you up)"
+[2026-10-12 09-43-56] INFO: Received from server: "Ooh-ooh (Give you up)"
+[2026-10-12 09-43-56] INFO: Received from server: "Ooh (Never gonna give, never gonna give)"
+[2026-10-12 09-43-56] INFO: Received from server: "Give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Ooh-ooh (Never gonna give, never gonna give)"
+[2026-10-12 09-43-56] INFO: Received from server: "Give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "We've known each other for so long"
+[2026-10-12 09-43-56] INFO: Received from server: "Your heart's been aching, but you're too shy to say it"
+[2026-10-12 09-43-56] INFO: Received from server: "Inside, we both know what's been going on"
+[2026-10-12 09-43-56] INFO: Received from server: "We know the game, and we're gonna play it"
+[2026-10-12 09-43-56] INFO: Received from server: "I just wanna tell you how I'm feeling"
+[2026-10-12 09-43-56] INFO: Received from server: "Gotta make you understand"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Received from server: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Received from server: "File end: test.txt"
+[2026-10-12 09-44-09] INFO: Close connection
+[2026-10-12 10-01-09] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-01-09] INFO: Connected: /127.0.0.1:46997 -> /127.0.0.1:6666
+[2026-10-12 10-01-16] INFO: Sent to server: "ehco"
+[2026-10-12 10-01-16] INFO: Received from server: "Echo: ehco"
+[2026-10-12 10-01-53] INFO: Sent to server: "rexit"
+[2026-10-12 10-01-53] INFO: Received from server: "Echo: rexit"
+[2026-10-12 10-01-55] INFO: Close connection
+[2026-10-12 10-02-51] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-02-51] INFO: Connected: /127.0.0.1:40191 -> /127.0.0.1:6666
+[2026-10-12 10-03-05] INFO: Sent to server: "hlelo"
+[2026-10-12 10-03-05] INFO: Received from server: "Echo: hlelo"
+[2026-10-12 10-03-15] INFO: Sent to server: "load fname.txt"
+[2026-10-12 10-03-15] INFO: Received from server: "Error: File "fname.txt" doesn't exist"
+[2026-10-12 10-03-15] INFO: Server broke the connection
+[2026-10-12 10-03-19] INFO: Sent to server: "hyt"
+[2026-10-12 10-03-19] INFO: Close connection
+[2026-10-12 10-06-27] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-06-28] INFO: Connected: /127.0.0.1:35647 -> /127.0.0.1:6666
+[2026-10-12 10-06-31] INFO: Sent to server: hrllo
+[2026-10-12 10-06-31] INFO: Received from server: Echo: hrllo
+[2026-10-12 10-06-41] INFO: Sent to server: load fname.txt
+[2026-10-12 10-06-41] INFO: Received from server: Error: File "fname.txt" doesn't exist
+[2026-10-12 10-06-41] INFO: Server broke the connection
+[2026-10-12 10-06-45] INFO: Sent to server: d
+[2026-10-12 10-06-45] INFO: Close connection
+[2026-10-12 10-21-24] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-21-24] INFO: Connected: /127.0.0.1:41409 -> /127.0.0.1:6666
+[2026-10-12 10-21-26] INFO: Sent to server: hello
+[2026-10-12 10-21-26] INFO: Received from server: Echo: hello
+[2026-10-12 10-21-50] INFO: Close connection
+[2026-10-12 10-22-35] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-22-36] INFO: Connected: /127.0.0.1:41071 -> /127.0.0.1:6666
+[2026-10-12 10-22-37] INFO: Sent to server: h
+[2026-10-12 10-22-37] INFO: Received from server: Echo: h
+[2026-10-12 10-22-46] INFO: Close connection
+[2026-10-12 10-28-22] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-28-22] INFO: Connected: /127.0.0.1:47114 -> /127.0.0.1:6666
+[2026-10-12 10-28-24] INFO: Sent to server: hello
+[2026-10-12 10-28-24] INFO: Received from server: Echo: hello
+[2026-10-12 10-28-36] INFO: Close connection
+[2026-10-12 10-30-33] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-30-33] INFO: Connected: /127.0.0.1:58339 -> /127.0.0.1:6666
+[2026-10-12 10-30-35] INFO: Sent to server: Ñ
+[2026-10-12 10-30-35] INFO: Received from server: Echo: Ñ
+[2026-10-12 10-31-58] INFO: Sent to server: g
+[2026-10-12 10-31-58] INFO: Received from server: Echo: g
+[2026-10-12 10-31-59] INFO: Sent to server: g
+[2026-10-12 10-31-59] INFO: Received from server: Echo: g
+[2026-10-12 10-32-00] INFO: Sent to server: g
+[2026-10-12 10-32-00] INFO: Received from server: Echo: g
+[2026-10-12 10-32-00] INFO: Sent to server: g
+[2026-10-12 10-32-00] INFO: Received from server: Echo: g
+[2026-10-12 10-32-00] INFO: Sent to server: gg
+[2026-10-12 10-32-00] INFO: Received from server: Echo: gg
+[2026-10-12 10-32-00] INFO: Sent to server: g
+[2026-10-12 10-32-00] INFO: Received from server: Echo: g
+[2026-10-12 10-32-00] INFO: Sent to server: g
+[2026-10-12 10-32-00] INFO: Received from server: Echo: g
+[2026-10-12 10-32-01] INFO: Sent to server: g
+[2026-10-12 10-32-01] INFO: Received from server: Echo: g
+[2026-10-12 10-32-01] INFO: Sent to server: g
+[2026-10-12 10-32-01] INFO: Received from server: Echo: g
+[2026-10-12 10-32-01] INFO: Sent to server: g
+[2026-10-12 10-32-01] INFO: Received from server: Echo: g
+[2026-10-12 10-32-01] INFO: Sent to server: g
+[2026-10-12 10-32-01] INFO: Received from server: Echo: g
+[2026-10-12 10-32-01] INFO: Sent to server: 
+[2026-10-12 10-32-02] INFO: Sent to server: g
+[2026-10-12 10-32-02] INFO: Received from server: Echo: g
+[2026-10-12 10-32-02] INFO: Sent to server: g
+[2026-10-12 10-32-02] INFO: Received from server: Echo: g
+[2026-10-12 10-32-02] INFO: Sent to server: g
+[2026-10-12 10-32-02] INFO: Received from server: Echo: g
+[2026-10-12 10-32-02] INFO: Sent to server: g
+[2026-10-12 10-32-02] INFO: Received from server: Echo: g
+[2026-10-12 10-32-02] INFO: Sent to server: g
+[2026-10-12 10-32-02] INFO: Received from server: Echo: g
+[2026-10-12 10-32-03] INFO: Sent to server: g
+[2026-10-12 10-32-03] INFO: Received from server: Echo: g
+[2026-10-12 10-32-03] INFO: Sent to server: g
+[2026-10-12 10-32-03] INFO: Received from server: Echo: g
+[2026-10-12 10-32-03] INFO: Sent to server: g
+[2026-10-12 10-32-03] INFO: Received from server: Echo: g
+[2026-10-12 10-32-04] INFO: Sent to server: g
+[2026-10-12 10-32-04] INFO: Received from server: Echo: g
+[2026-10-12 10-32-04] INFO: Sent to server: g
+[2026-10-12 10-32-04] INFO: Received from server: Echo: g
+[2026-10-12 10-32-05] INFO: Sent to server: g
+[2026-10-12 10-32-05] INFO: Received from server: Echo: g
+[2026-10-12 10-32-41] INFO: Sent to server: gexit
+[2026-10-12 10-32-41] INFO: Received from server: Echo: gexit
+[2026-10-12 10-32-42] INFO: Close connection
+[2026-10-12 10-32-51] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-32-51] INFO: Connected: /127.0.0.1:52904 -> /127.0.0.1:6666
+[2026-10-12 10-32-53] INFO: Sent to server: hello
+[2026-10-12 10-32-53] INFO: 
+Received from server: Echo: hello
+[2026-10-12 10-33-04] INFO: Sent to server: load texts.txt
+[2026-10-12 10-33-04] INFO: 
+Received from server: Error: File "texts.txt" doesn't exist
+[2026-10-12 10-33-04] INFO: Server broke the connection
+[2026-10-12 10-33-10] INFO: Sent to server: g
+[2026-10-12 10-33-10] INFO: Close connection
+[2026-10-12 10-38-07] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-38-07] INFO: Connected: /127.0.0.1:59137 -> /127.0.0.1:6666
+[2026-10-12 10-38-11] INFO: Sent to server: ÑÑÐ´Ð´Ñ
+[2026-10-12 10-38-11] INFO: 
+Received from server: Echo: ÑÑÐ´Ð´Ñ
+[2026-10-12 10-38-14] INFO: Sent to server: hello
+[2026-10-12 10-38-14] INFO: 
+Received from server: Echo: hello
+[2026-10-12 10-38-18] INFO: Sent to server: load test.txt
+[2026-10-12 10-38-18] INFO: 
+Received from server: File begun: test.txt
+[2026-10-12 10-38-18] INFO: 
+Received from server: la finale
+[2026-10-12 10-38-18] INFO: 
+Received from server: ahdbvjnzmdfvsd,fvvd
+[2026-10-12 10-38-18] INFO: 
+Received from server: vvkmdfvkfmvkldfmvd
+[2026-10-12 10-38-18] INFO: 
+Received from server: vdfmvldfvldfvd
+[2026-10-12 10-38-18] INFO: 
+Received from server: vmdkfvmd
+[2026-10-12 10-38-18] INFO: 
+Received from server: We're no strangers to love
+[2026-10-12 10-38-18] INFO: 
+Received from server: You know the rules and so do I
+[2026-10-12 10-38-18] INFO: 
+Received from server: A full commitment's what I'm thinking of
+[2026-10-12 10-38-18] INFO: 
+Received from server: You wouldn't get this from any other guy
+[2026-10-12 10-38-18] INFO: 
+Received from server: I just wanna tell you how I'm feeling
+[2026-10-12 10-38-18] INFO: 
+Received from server: Gotta make you understand
+[2026-10-12 10-38-18] INFO: 
+Received from server: Never gonna give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna let you down
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna run around and desert you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna make you cry
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna say goodbye
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna tell a lie and hurt you
+[2026-10-12 10-38-19] INFO: 
+Received from server: We've known each other for so long
+[2026-10-12 10-38-19] INFO: 
+Received from server: Your heart's been aching, but you're too shy to say it
+[2026-10-12 10-38-19] INFO: 
+Received from server: Inside, we both know what's been going on
+[2026-10-12 10-38-19] INFO: 
+Received from server: We know the game, and we're gonna play it
+[2026-10-12 10-38-19] INFO: 
+Received from server: And if you ask me how I'm feeling
+[2026-10-12 10-38-19] INFO: 
+Received from server: Don't tell me you're too blind to see
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna let you down
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna run around and desert you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna make you cry
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna say goodbye
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna tell a lie and hurt you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna let you down
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna run around and desert you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna make you cry
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna say goodbye
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna tell a lie and hurt you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Ooh (Give you up)
+[2026-10-12 10-38-19] INFO: 
+Received from server: Ooh-ooh (Give you up)
+[2026-10-12 10-38-19] INFO: 
+Received from server: Ooh (Never gonna give, never gonna give)
+[2026-10-12 10-38-19] INFO: 
+Received from server: Give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Ooh-ooh (Never gonna give, never gonna give)
+[2026-10-12 10-38-19] INFO: 
+Received from server: Give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: We've known each other for so long
+[2026-10-12 10-38-19] INFO: 
+Received from server: Your heart's been aching, but you're too shy to say it
+[2026-10-12 10-38-19] INFO: 
+Received from server: Inside, we both know what's been going on
+[2026-10-12 10-38-19] INFO: 
+Received from server: We know the game, and we're gonna play it
+[2026-10-12 10-38-19] INFO: 
+Received from server: I just wanna tell you how I'm feeling
+[2026-10-12 10-38-19] INFO: 
+Received from server: Gotta make you understand
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna let you down
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna run around and desert you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna make you cry
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna say goodbye
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna tell a lie and hurt you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna let you down
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna run around and desert you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna make you cry
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna say goodbye
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna tell a lie and hurt you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna let you down
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna run around and desert you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna make you cry
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna say goodbye
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna tell a lie and hurt you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna give you up
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna let you down
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna run around and desert you
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna make you cry
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna say goodbye
+[2026-10-12 10-38-19] INFO: 
+Received from server: Never gonna tell a lie and hurt you
+[2026-10-12 10-38-19] INFO: 
+Received from server: File end: test.txt
+[2026-10-12 10-40-42] INFO: Close connection
+[2026-10-12 10-40-43] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 10-40-43] INFO: Connected: /127.0.0.1:39928 -> /127.0.0.1:6666
+[2026-10-12 10-40-45] INFO: Sent to server: hello
+[2026-10-12 10-40-46] INFO: 
+Received from server: Echo: hello
+[2026-10-12 10-40-58] INFO: Sent to server: load etst.txt
+[2026-10-12 10-40-58] INFO: 
+Received from server: Error: File "etst.txt" doesn't exist
+[2026-10-12 10-40-58] INFO: Server broke the connection
+[2026-10-12 10-42-26] INFO: Sent to server: ÑÑÑÐµ
+[2026-10-12 10-42-26] INFO: Close connection
+[2026-10-12 12-27-35] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 12-27-35] INFO: Connected: /127.0.0.1:46901 -> /127.0.0.1:6666
+[2026-10-12 12-28-06] INFO: Sent to server: hol
+[2026-10-12 12-28-06] INFO: 
+Received from server: Echo: hol
+[2026-10-12 12-28-15] INFO: Sent to server: hello
+[2026-10-12 12-28-15] INFO: 
+Received from server: Echo: hello
+[2026-10-12 12-28-24] INFO: Sent to server: load test.tt
+[2026-10-12 12-28-24] INFO: 
+Received from server: Error: File "test.tt" doesn't exist
+[2026-10-12 12-28-24] INFO: Server broke the connection
+[2026-10-12 12-28-29] INFO: Sent to server: v
+[2026-10-12 12-28-29] INFO: Close connection
+[2026-10-12 12-29-36] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 12-29-36] INFO: Connected: /127.0.0.1:54193 -> /127.0.0.1:6666
+[2026-10-12 12-29-40] INFO: Sent to server: load et
+[2026-10-12 12-29-40] INFO: 
+Received from server: Error: File "et" doesn't exist
+[2026-10-12 12-29-40] INFO: Server broke the connection
+[2026-10-12 12-29-42] INFO: Sent to server: c
+[2026-10-12 12-29-42] INFO: Close connection
+[2026-10-12 12-29-43] INFO: Connect to /127.0.0.1:6666
+[2026-10-12 12-29-43] INFO: Connected: /127.0.0.1:37679 -> /127.0.0.1:6666
+[2026-10-12 12-29-47] INFO: Sent to server: load test.txt
+[2026-10-12 12-29-47] INFO: 
+Received from server: File begun: test.txt
+[2026-10-12 12-29-47] INFO: 
+Received from server: 
+[2026-10-12 12-29-47] INFO: 
+Received from server: I wish the ring had never come to me. I wish none of this had happened.
+[2026-10-12 12-29-47] INFO: 
+Received from server: Как бы я хотел, чтобы Кольцо никогда ко мне не попадало. Чтобы ничего этого не было!
+[2026-10-12 12-29-47] INFO: 
+Received from server: Gandalf
+[2026-10-12 12-29-47] INFO: 
+Received from server: So do all who live to see such times. But that is not for them to decide. All we have to decide is what to do with the time that is given to us. There are other forces at work in this world Frodo, besides the will of evil. Bilbo was meant to find the Ring. In which case, you were also meant to have it. And that is an encouraging thought.
+[2026-10-12 12-29-47] INFO: 
+Received from server: File end: test.txt
+[2026-10-12 12-31-19] INFO: Close connection
+[2026-10-25 21-41-29] INFO: Connect to /127.0.0.1:6666
+[2026-10-25 21-41-29] INFO: Connected: /127.0.0.1:45497 -> /127.0.0.1:6666
+[2026-10-25 21-41-32] INFO: Sent to server: hello
+[2026-10-25 21-41-32] INFO: 
+Received from server: Echo: hello
+[2026-10-25 21-41-39] INFO: Sent to server: load test.txt
+[2026-10-25 21-41-39] INFO: 
+Received from server: File begun: test.txt
+[2026-10-25 21-41-39] INFO: 
+Received from server: 
+[2026-10-25 21-41-39] INFO: 
+Received from server: I wish the ring had never come to me. I wish none of this had happened.
+[2026-10-25 21-41-39] INFO: 
+Received from server: Как бы я хотел, чтобы Кольцо никогда ко мне не попадало. Чтобы ничего этого не было!
+[2026-10-25 21-41-39] INFO: 
+Received from server: Gandalf
+[2026-10-25 21-41-39] INFO: 
+Received from server: So do all who live to see such times. But that is not for them to decide. All we have to decide is what to do with the time that is given to us. There are other forces at work in this world Frodo, besides the will of evil. Bilbo was meant to find the Ring. In which case, you were also meant to have it. And that is an encouraging thought.
+[2026-10-25 21-41-39] INFO: 
+Received from server: File end: test.txt
+[2026-10-25 21-41-45] INFO: Close connection

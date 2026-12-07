@@ -74,7 +74,7 @@ public class RawConsole implements Closeable {
         int b;
         // in.read() возвращает -1 при EOF
         while ((b = in.read()) != -1) {
-            
+            // Обработка escape-последовательности PgDn
             if (b == 0x1b) {
                 if (in.read() == '[' && in.read() == '5' && in.read() == '~') {
                     // переводим курсор на новую строку и возвращаем накопленный буфер
