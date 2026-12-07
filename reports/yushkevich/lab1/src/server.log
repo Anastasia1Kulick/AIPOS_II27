@@ -1,0 +1,348 @@
+[2026-09-27 19-46-27]INFO: Server launched on port: 8080
+[2026-09-27 19-48-18]INFO: Start connection: Socket[addr=/127.0.0.1,port=48366,localport=8080]
+[2026-09-27 19-49-36]INFO: End session: Socket[addr=/127.0.0.1,port=48366,localport=8080]
+[2026-09-27 19-50-16]INFO: Server launched on port: 8080
+[2026-09-27 19-50-29]INFO: Start connection: Socket[addr=/127.0.0.1,port=47504,localport=8080]
+[2026-09-27 19-50-49]INFO: Recieved from client: "hello"
+[2026-09-27 19-50-49]INFO: Sent to client: "hello"
+[2026-09-27 19-50-52]INFO: Recieved from client: "helo"
+[2026-09-27 19-50-52]INFO: Sent to client: "helo"
+[2026-09-27 19-51-14]INFO: Recieved from client: "load test.txt"
+[2026-09-27 19-51-14]INFO: File requested: test.txt
+[2026-09-27 19-51-14]INFO: File sent succesfull: test.txt
+[2026-09-27 19-51-14]INFO: End session: Socket[addr=/127.0.0.1,port=47504,localport=8080]
+[2026-09-27 19-51-40]INFO: Start connection: Socket[addr=/127.0.0.1,port=48182,localport=8080]
+[2026-09-27 19-51-48]INFO: Recieved from client: "laod fname.txt"
+[2026-09-27 19-51-48]INFO: Sent to client: "laod fname.txt"
+[2026-09-27 19-51-56]INFO: Recieved from client: "load fname.txt"
+[2026-09-27 19-51-56]INFO: File requested: fname.txt
+[2026-09-27 19-51-56]WARNING: File can't be foundfname.txt
+[2026-09-27 19-51-56]INFO: End session: Socket[addr=/127.0.0.1,port=48182,localport=8080]
+[2026-09-27 19-52-10]INFO: Start connection: Socket[addr=/127.0.0.1,port=46190,localport=8080]
+[2026-09-27 19-52-13]INFO: Recieved from client: "exit"
+[2026-09-27 19-52-13]INFO: Sent to client: "exit"
+[2026-09-27 19-52-28]INFO: Recieved from client: "����^]"
+[2026-09-27 19-52-28]INFO: Sent to client: "����^]"
+[2026-09-27 19-52-32]INFO: Recieved from client: "^]"
+[2026-09-27 19-52-32]INFO: Sent to client: "^]"
+[2026-09-27 19-52-41]INFO: Recieved from client: "������������������������������������������������������������������������������������������������������������������������������������������������������������������������"
+[2026-09-27 19-52-41]INFO: Sent to client: "������������������������������������������������������������������������������������������������������������������������������������������������������������������������"
+[2026-09-27 19-52-41]INFO: End session: Socket[addr=/127.0.0.1,port=46190,localport=8080]
+[2026-09-27 19-53-13]INFO: Server launched on port: 8080
+[2026-09-27 19-53-18]INFO: Start connection: Socket[addr=/127.0.0.1,port=44540,localport=8080]
+[2026-09-27 19-53-23]INFO: End session: Socket[addr=/127.0.0.1,port=44540,localport=8080]
+[2026-09-27 20-01-02]INFO: Server launched on port: 8080
+[2026-09-27 20-01-10]INFO: Start connection: Socket[addr=/127.0.0.1,port=46738,localport=8080]
+[2026-09-27 20-01-25]INFO: End session: Socket[addr=/127.0.0.1,port=46738,localport=8080]
+[2026-09-27 20-02-31]INFO: Start connection: Socket[addr=/127.0.0.1,port=33472,localport=8080]
+[2026-09-27 20-02-46]INFO: End session: Socket[addr=/127.0.0.1,port=33472,localport=8080]
+[2026-09-27 20-03-07]INFO: Start connection: Socket[addr=/127.0.0.1,port=39650,localport=8080]
+[2026-09-27 20-03-21]INFO: End session: Socket[addr=/127.0.0.1,port=39650,localport=8080]
+[2026-09-27 20-05-27]INFO: Start connection: Socket[addr=/127.0.0.1,port=40396,localport=8080]
+[2026-09-27 20-05-30]INFO: Recieved from client: "hello"
+[2026-09-27 20-05-30]INFO: Sent to client: "hello"
+[2026-09-27 20-05-39]INFO: Recieved from client: "load test.txt"
+[2026-09-27 20-05-39]INFO: File requested: test.txt
+[2026-09-27 20-05-39]INFO: File sent succesfull: test.txt
+[2026-09-27 20-05-39]INFO: End session: Socket[addr=/127.0.0.1,port=40396,localport=8080]
+[2026-09-27 20-09-47]INFO: Server launched on port: 8080
+[2026-09-27 20-09-52]INFO: Start connection: Socket[addr=/127.0.0.1,port=46750,localport=8080]
+[2026-09-27 20-10-06]INFO: Recieved from client: "load test.txt"
+[2026-09-27 20-10-06]INFO: File requested: test.txt
+[2026-09-27 20-10-06]INFO: File sent succesfull: test.txt
+[2026-09-27 20-10-06]INFO: End session: Socket[addr=/127.0.0.1,port=46750,localport=8080]
+[2026-09-27 20-12-54]INFO: Start connection: Socket[addr=/127.0.0.1,port=38122,localport=8080]
+[2026-09-27 20-13-01]INFO: Recieved from client: "load test.txt"
+[2026-09-27 20-13-01]INFO: File requested: test.txt
+[2026-09-27 20-13-01]INFO: File sent succesfull: test.txt
+[2026-09-27 20-13-01]INFO: End session: Socket[addr=/127.0.0.1,port=38122,localport=8080]
+[2026-09-27 20-13-07]INFO: Start connection: Socket[addr=/127.0.0.1,port=51482,localport=8080]
+[2026-09-27 20-13-10]INFO: Recieved from client: "hello"
+[2026-09-27 20-13-10]INFO: Sent to client: "hello"
+[2026-09-27 20-13-13]INFO: Recieved from client: "frrfrfr"
+[2026-09-27 20-13-13]INFO: Sent to client: "frrfrfr"
+[2026-09-27 20-13-19]INFO: Recieved from client: "laod"
+[2026-09-27 20-13-19]INFO: Sent to client: "laod"
+[2026-09-27 20-13-28]INFO: Recieved from client: "load fname.txt"
+[2026-09-27 20-13-28]INFO: File requested: fname.txt
+[2026-09-27 20-13-28]WARNING: File can't be foundfname.txt
+[2026-09-27 20-13-28]INFO: End session: Socket[addr=/127.0.0.1,port=51482,localport=8080]
+[2026-09-27 20-16-33]INFO: Start connection: Socket[addr=/127.0.0.1,port=40790,localport=8080]
+[2026-09-27 20-16-35]INFO: Recieved from client: "hello"
+[2026-09-27 20-16-35]INFO: Sent to client: "hello"
+[2026-09-27 20-16-39]INFO: Recieved from client: "hello"
+[2026-09-27 20-16-39]INFO: Sent to client: "hello"
+[2026-09-27 20-16-48]INFO: Recieved from client: "helo"
+[2026-09-27 20-16-48]INFO: Sent to client: "helo"
+[2026-09-27 20-16-49]INFO: Recieved from client: "helo"
+[2026-09-27 20-16-49]INFO: Sent to client: "helo"
+[2026-09-27 20-16-51]INFO: Recieved from client: "helohelohelohelohelohelohelohelohelo"
+[2026-09-27 20-16-51]INFO: Sent to client: "helohelohelohelohelohelohelohelohelo"
+[2026-09-27 20-16-59]INFO: Recieved from client: "helohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelo"
+[2026-09-27 20-16-59]INFO: Sent to client: "helohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelohelo"
+[2026-09-27 20-17-03]INFO: Recieved from client: ""
+[2026-09-27 20-17-03]INFO: Sent to client: ""
+[2026-09-27 20-17-05]INFO: Recieved from client: "v"
+[2026-09-27 20-17-05]INFO: Sent to client: "v"
+[2026-09-27 20-17-05]INFO: Recieved from client: "v"
+[2026-09-27 20-17-05]INFO: Sent to client: "v"
+[2026-09-27 20-17-05]INFO: Recieved from client: "v"
+[2026-09-27 20-17-05]INFO: Sent to client: "v"
+[2026-09-27 20-17-06]INFO: Recieved from client: "vv"
+[2026-09-27 20-17-06]INFO: Sent to client: "vv"
+[2026-09-27 20-17-06]INFO: Recieved from client: "v"
+[2026-09-27 20-17-06]INFO: Sent to client: "v"
+[2026-09-27 20-17-06]INFO: Recieved from client: "v"
+[2026-09-27 20-17-06]INFO: Sent to client: "v"
+[2026-09-27 20-17-06]INFO: Recieved from client: "v"
+[2026-09-27 20-17-06]INFO: Sent to client: "v"
+[2026-09-27 20-17-06]INFO: Recieved from client: "v"
+[2026-09-27 20-17-06]INFO: Sent to client: "v"
+[2026-09-27 20-17-06]INFO: Recieved from client: "v"
+[2026-09-27 20-17-06]INFO: Sent to client: "v"
+[2026-09-27 20-17-06]INFO: Recieved from client: "v"
+[2026-09-27 20-17-06]INFO: Sent to client: "v"
+[2026-09-27 20-17-07]INFO: Recieved from client: "v"
+[2026-09-27 20-17-07]INFO: Sent to client: "v"
+[2026-09-27 20-17-07]INFO: Recieved from client: ""
+[2026-09-27 20-17-07]INFO: Sent to client: ""
+[2026-09-27 20-17-07]INFO: Recieved from client: "v"
+[2026-09-27 20-17-07]INFO: Sent to client: "v"
+[2026-09-27 20-17-07]INFO: Recieved from client: "v"
+[2026-09-27 20-17-07]INFO: Sent to client: "v"
+[2026-09-27 20-17-07]INFO: Recieved from client: "v"
+[2026-09-27 20-17-07]INFO: Sent to client: "v"
+[2026-09-27 20-17-07]INFO: Recieved from client: "v"
+[2026-09-27 20-17-07]INFO: Sent to client: "v"
+[2026-09-27 20-17-07]INFO: Recieved from client: "v"
+[2026-09-27 20-17-07]INFO: Sent to client: "v"
+[2026-09-27 20-17-08]INFO: Recieved from client: ""
+[2026-09-27 20-17-08]INFO: Sent to client: ""
+[2026-09-27 20-17-08]INFO: Recieved from client: ""
+[2026-09-27 20-17-08]INFO: Sent to client: ""
+[2026-09-27 20-17-08]INFO: Recieved from client: ""
+[2026-09-27 20-17-08]INFO: Sent to client: ""
+[2026-09-27 20-17-08]INFO: Recieved from client: "v"
+[2026-09-27 20-17-08]INFO: Sent to client: "v"
+[2026-09-27 20-17-08]INFO: Recieved from client: "vv"
+[2026-09-27 20-17-08]INFO: Sent to client: "vv"
+[2026-09-27 20-17-18]INFO: Recieved from client: "load test.txt"
+[2026-09-27 20-17-18]INFO: File requested: test.txt
+[2026-09-27 20-17-18]INFO: File sent succesfull: test.txt
+[2026-09-27 20-17-18]INFO: End session: Socket[addr=/127.0.0.1,port=40790,localport=8080]
+[2026-09-27 20-18-17]INFO: Start connection: Socket[addr=/127.0.0.1,port=44260,localport=8080]
+[2026-09-27 20-18-19]INFO: Recieved from client: "каука"
+[2026-09-27 20-18-19]INFO: Sent to client: "каука"
+[2026-09-27 20-18-19]INFO: Recieved from client: "уакуа"
+[2026-09-27 20-18-19]INFO: Sent to client: "уакуа"
+[2026-09-27 20-18-20]INFO: Recieved from client: "ука"
+[2026-09-27 20-18-20]INFO: Sent to client: "ука"
+[2026-09-27 20-18-20]INFO: Recieved from client: "ук"
+[2026-09-27 20-18-20]INFO: Sent to client: "ук"
+[2026-09-27 20-18-20]INFO: Recieved from client: "аука"
+[2026-09-27 20-18-20]INFO: Sent to client: "аука"
+[2026-09-27 20-18-20]INFO: Recieved from client: "ук"
+[2026-09-27 20-18-20]INFO: Sent to client: "ук"
+[2026-09-27 20-18-21]INFO: Recieved from client: "акка"
+[2026-09-27 20-18-21]INFO: Sent to client: "акка"
+[2026-09-27 20-18-21]INFO: Recieved from client: "ук"
+[2026-09-27 20-18-21]INFO: Sent to client: "ук"
+[2026-09-27 20-18-22]INFO: Recieved from client: "ак"
+[2026-09-27 20-18-22]INFO: Sent to client: "ак"
+[2026-09-27 20-18-25]INFO: Recieved from client: "laod "
+[2026-09-27 20-18-25]INFO: Sent to client: "laod "
+[2026-09-27 20-18-32]INFO: Recieved from client: "load fname.txt"
+[2026-09-27 20-18-32]INFO: File requested: fname.txt
+[2026-09-27 20-18-32]WARNING: File can't be foundfname.txt
+[2026-09-27 20-18-32]INFO: End session: Socket[addr=/127.0.0.1,port=44260,localport=8080]
+[2026-09-27 21-17-39]INFO: Server launched on port: 8080
+[2026-09-27 21-17-44]INFO: Start connection: Socket[addr=/127.0.0.1,port=46616,localport=8080]
+[2026-09-27 21-17-56]INFO: Recieved from client: "helo world[5~"
+[2026-09-27 21-17-56]INFO: Sent to client: "helo world[5~"
+[2026-09-27 21-18-03]INFO: End session: Socket[addr=/127.0.0.1,port=46616,localport=8080]
+[2026-09-27 21-18-21]INFO: Server launched on port: 8080
+[2026-09-27 21-18-25]INFO: Start connection: Socket[addr=/127.0.0.1,port=52740,localport=8080]
+[2026-09-27 21-19-53]INFO: End session: Socket[addr=/127.0.0.1,port=52740,localport=8080]
+[2026-09-27 21-20-02]INFO: Server launched on port: 8080
+[2026-09-27 21-20-05]INFO: Start connection: Socket[addr=/127.0.0.1,port=49638,localport=8080]
+[2026-09-27 21-20-15]INFO: Recieved from client: "load test.txt[5~[5~[5~[5~"
+[2026-09-27 21-20-15]INFO: File requested: test.txt[5~[5~[5~[5~
+[2026-09-27 21-20-15]WARNING: File can't be foundtest.txt[5~[5~[5~[5~
+[2026-09-27 21-20-15]INFO: End session: Socket[addr=/127.0.0.1,port=49638,localport=8080]
+[2026-09-27 21-23-31]INFO: Server launched on port: 8080
+[2026-09-27 21-23-35]INFO: Start connection: Socket[addr=/127.0.0.1,port=36278,localport=8080]
+[2026-09-27 21-23-46]INFO: Recieved from client: "hello world[5~[5~[5~[5~[5~[5~"
+[2026-09-27 21-23-46]INFO: Sent to client: "hello world[5~[5~[5~[5~[5~[5~"
+[2026-09-27 21-23-57]INFO: Recieved from client: "load test.txt"
+[2026-09-27 21-23-57]INFO: File requested: test.txt
+[2026-09-27 21-23-57]INFO: File sent succesfull: test.txt
+[2026-09-27 21-23-57]INFO: End session: Socket[addr=/127.0.0.1,port=36278,localport=8080]
+[2026-09-27 21-28-44]INFO: Server launched on port: 8080
+[2026-09-27 21-28-47]INFO: Start connection: Socket[addr=/127.0.0.1,port=57330,localport=8080]
+[2026-09-27 21-28-54]INFO: Recieved from client: "hello"
+[2026-09-27 21-28-54]INFO: Sent to client: "hello"
+[2026-09-27 21-28-54]INFO: Recieved from client: ""
+[2026-09-27 21-28-54]INFO: Sent to client: ""
+[2026-09-27 21-28-54]INFO: Recieved from client: ""
+[2026-09-27 21-28-54]INFO: Sent to client: ""
+[2026-09-27 21-28-54]INFO: Recieved from client: ""
+[2026-09-27 21-28-54]INFO: Sent to client: ""
+[2026-09-27 21-28-54]INFO: Recieved from client: ""
+[2026-09-27 21-28-54]INFO: Sent to client: ""
+[2026-09-27 21-28-54]INFO: Recieved from client: ""
+[2026-09-27 21-28-54]INFO: Sent to client: ""
+[2026-09-27 21-29-08]INFO: Recieved from client: "load test.txt"
+[2026-09-27 21-29-08]INFO: File requested: test.txt
+[2026-09-27 21-29-08]INFO: File sent succesfull: test.txt
+[2026-09-27 21-29-08]INFO: End session: Socket[addr=/127.0.0.1,port=57330,localport=8080]
+[2026-09-27 21-35-23]INFO: Server launched on port: 8080
+[2026-09-27 21-35-26]INFO: Start connection: Socket[addr=/127.0.0.1,port=55478,localport=8080]
+[2026-09-27 21-35-34]INFO: Recieved from client: "hello"
+[2026-09-27 21-35-34]INFO: Sent to client: "hello"
+[2026-09-27 21-35-43]INFO: Recieved from client: "laod"
+[2026-09-27 21-35-43]INFO: Sent to client: "laod"
+[2026-09-27 21-35-54]INFO: Recieved from client: "load test.txt"
+[2026-09-27 21-35-54]INFO: File requested: test.txt
+[2026-09-27 21-35-54]INFO: File sent succesfull: test.txt
+[2026-09-27 21-35-54]INFO: End session: Socket[addr=/127.0.0.1,port=55478,localport=8080]
+[2026-09-27 21-38-51]INFO: Server launched on port: 8080
+[2026-09-27 21-38-57]INFO: Start connection: Socket[addr=/127.0.0.1,port=36044,localport=8080]
+[2026-09-27 21-39-01]INFO: Recieved from client: "helo"
+[2026-09-27 21-39-01]INFO: Sent to client: "helo"
+[2026-09-27 21-39-07]INFO: Recieved from client: "load test.txt"
+[2026-09-27 21-39-07]INFO: File requested: test.txt
+[2026-09-27 21-39-07]INFO: File sent succesfull: test.txt
+[2026-09-27 21-39-07]INFO: End session: Socket[addr=/127.0.0.1,port=36044,localport=8080]
+[2026-09-27 22-46-01]INFO: Server launched on port: 8080
+[2026-09-27 22-46-13]INFO: Start connection: Socket[addr=/127.0.0.1,port=50946,localport=8080]
+[2026-09-27 22-46-16]INFO: Recieved from client: "hello"
+[2026-09-27 22-46-16]INFO: Sent to client: "hello"
+[2026-09-27 22-46-23]INFO: Recieved from client: "load test.txt"
+[2026-09-27 22-46-23]INFO: File requested: test.txt
+[2026-09-27 22-46-23]INFO: File sent succesfull: test.txt
+[2026-09-27 22-46-23]INFO: End session: Socket[addr=/127.0.0.1,port=50946,localport=8080]
+[2026-09-27 22-46-30]INFO: Start connection: Socket[addr=/127.0.0.1,port=56034,localport=8080]
+[2026-09-27 22-46-36]INFO: Recieved from client: "load fname.txt"
+[2026-09-27 22-46-36]INFO: File requested: fname.txt
+[2026-09-27 22-46-36]WARNING: File can't be foundfname.txt
+[2026-09-27 22-46-36]INFO: End session: Socket[addr=/127.0.0.1,port=56034,localport=8080]
+[2026-09-27 22-46-42]INFO: Start connection: Socket[addr=/127.0.0.1,port=55048,localport=8080]
+[2026-09-27 22-46-50]INFO: Recieved from client: "exit"
+[2026-09-27 22-46-50]INFO: Sent to client: "exit"
+[2026-09-27 22-46-55]INFO: Recieved from client: "����"
+[2026-09-27 22-46-55]INFO: Sent to client: "����"
+[2026-09-27 22-46-59]INFO: Recieved from client: ""
+[2026-09-27 22-46-59]INFO: Sent to client: ""
+[2026-09-27 22-47-12]INFO: Recieved from client: "����quir"
+[2026-09-27 22-47-12]INFO: Sent to client: "����quir"
+[2026-09-27 22-47-14]INFO: Recieved from client: "quit"
+[2026-09-27 22-47-14]INFO: Sent to client: "quit"
+[2026-09-27 22-47-20]INFO: Recieved from client: "quit"
+[2026-09-27 22-47-20]INFO: Sent to client: "quit"
+[2026-09-27 22-47-20]INFO: Recieved from client: ""
+[2026-09-27 22-47-20]INFO: Sent to client: ""
+[2026-09-27 22-47-21]INFO: Recieved from client: ""
+[2026-09-27 22-47-21]INFO: Sent to client: ""
+[2026-09-27 22-47-58]INFO: Recieved from client: "������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������"
+[2026-09-27 22-47-58]INFO: Sent to client: "������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������"
+[2026-09-27 22-47-58]INFO: End session: Socket[addr=/127.0.0.1,port=55048,localport=8080]
+[2026-09-28 12-08-19]INFO: Server launched on port: 8080
+[2026-09-28 12-08-26]INFO: Start connection: Socket[addr=/127.0.0.1,port=42890,localport=8080]
+[2026-09-28 12-11-08]INFO: Recieved from client: "helo"
+[2026-09-28 12-11-08]INFO: Sent to client: "helo"
+[2026-09-28 12-11-18]INFO: Recieved from client: "load etts"
+[2026-09-28 12-11-18]INFO: File requested: etts
+[2026-09-28 12-11-18]WARNING: File can't be foundetts
+[2026-09-28 12-11-18]INFO: End session: Socket[addr=/127.0.0.1,port=42890,localport=8080]
+[2026-09-28 12-12-54]INFO: Start connection: Socket[addr=/127.0.0.1,port=44592,localport=8080]
+[2026-09-28 12-12-58]INFO: Recieved from client: "helo[5~[5~"
+[2026-09-28 12-12-58]INFO: Sent to client: "helo[5~[5~"
+[2026-09-28 12-13-13]INFO: Recieved from client: "load test.txt"
+[2026-09-28 12-13-13]INFO: File requested: test.txt
+[2026-09-28 12-13-13]INFO: File sent succesfull: test.txt
+[2026-09-28 12-13-13]INFO: End session: Socket[addr=/127.0.0.1,port=44592,localport=8080]
+[2026-09-28 12-28-08]INFO: Server launched on port: 8080
+[2026-09-28 12-28-15]INFO: Start connection: Socket[addr=/127.0.0.1,port=38284,localport=8080]
+[2026-09-28 12-28-21]INFO: Recieved from client: "load test.txt"
+[2026-09-28 12-28-21]INFO: File requested: test.txt
+[2026-09-28 12-28-21]INFO: File sent succesfull: test.txt
+[2026-09-28 12-28-21]INFO: End session: Socket[addr=/127.0.0.1,port=38284,localport=8080]
+[2026-09-28 12-31-01]INFO: Server launched on port: 8080
+[2026-09-28 12-31-04]INFO: Start connection: Socket[addr=/127.0.0.1,port=46396,localport=8080]
+[2026-09-28 12-31-10]INFO: Recieved from client: "hello~"
+[2026-09-28 12-31-10]INFO: Sent to client: "hello~"
+[2026-09-28 12-31-20]INFO: Recieved from client: "load test.txt"
+[2026-09-28 12-31-20]INFO: File requested: test.txt
+[2026-09-28 12-31-20]INFO: File sent succesfull: test.txt
+[2026-09-28 12-31-20]INFO: End session: Socket[addr=/127.0.0.1,port=46396,localport=8080]
+[2026-09-28 12-31-58]INFO: Start connection: Socket[addr=/127.0.0.1,port=58130,localport=8080]
+[2026-09-28 12-32-03]INFO: Recieved from client: "load fname.ttx"
+[2026-09-28 12-32-03]INFO: File requested: fname.ttx
+[2026-09-28 12-32-03]WARNING: File can't be foundfname.ttx
+[2026-09-28 12-32-03]INFO: End session: Socket[addr=/127.0.0.1,port=58130,localport=8080]
+[2026-09-28 12-33-05]INFO: Start connection: Socket[addr=/127.0.0.1,port=58190,localport=8080]
+[2026-09-28 12-33-10]INFO: Recieved from client: "load test.txt"
+[2026-09-28 12-33-10]INFO: File requested: test.txt
+[2026-09-28 12-33-10]INFO: File sent succesfull: test.txt
+[2026-09-28 12-33-10]INFO: End session: Socket[addr=/127.0.0.1,port=58190,localport=8080]
+[2026-09-28 12-47-11]INFO: Start connection: Socket[addr=/127.0.0.1,port=49658,localport=8080]
+[2026-09-28 12-47-19]INFO: End session: Socket[addr=/127.0.0.1,port=49658,localport=8080]
+[2026-09-28 12-47-30]INFO: Start connection: Socket[addr=/127.0.0.1,port=57400,localport=8080]
+[2026-09-28 12-48-00]INFO: Recieved from client: "hello"
+[2026-09-28 12-48-00]INFO: Sent to client: "hello"
+[2026-09-28 12-48-25]INFO: End session: Socket[addr=/127.0.0.1,port=57400,localport=8080]
+[2026-09-28 12-48-25]INFO: Start connection: Socket[addr=/127.0.0.1,port=51098,localport=8080]
+[2026-09-28 12-48-25]INFO: Recieved from client: "hello"
+[2026-09-28 12-48-25]INFO: Sent to client: "hello"
+[2026-09-28 12-48-25]INFO: End session: Socket[addr=/127.0.0.1,port=51098,localport=8080]
+[2026-09-28 13-00-24]INFO: Start connection: Socket[addr=/127.0.0.1,port=42650,localport=8080]
+[2026-09-28 13-00-37]INFO: Recieved from client: "hello"
+[2026-09-28 13-00-37]INFO: Sent to client: "hello"
+[2026-09-28 13-00-54]INFO: Recieved from client: "quit"
+[2026-09-28 13-00-54]INFO: Sent to client: "quit"
+[2026-09-28 13-00-59]INFO: End session: Socket[addr=/127.0.0.1,port=42650,localport=8080]
+[2026-09-28 13-00-59]INFO: Start connection: Socket[addr=/127.0.0.1,port=57840,localport=8080]
+[2026-09-28 13-00-59]INFO: Recieved from client: "hello"
+[2026-09-28 13-00-59]INFO: Sent to client: "hello"
+[2026-09-28 13-00-59]INFO: Recieved from client: ""
+[2026-09-28 13-00-59]INFO: Sent to client: ""
+[2026-09-28 13-00-59]INFO: Recieved from client: ""
+[2026-09-28 13-00-59]INFO: Sent to client: ""
+[2026-09-28 13-00-59]INFO: Recieved from client: ""
+[2026-09-28 13-00-59]INFO: Sent to client: ""
+[2026-09-28 13-00-59]INFO: Recieved from client: ""
+[2026-09-28 13-00-59]INFO: Sent to client: ""
+[2026-09-28 13-00-59]INFO: Recieved from client: "����"
+[2026-09-28 13-00-59]INFO: Sent to client: "����"
+[2026-09-28 13-00-59]INFO: End session: Socket[addr=/127.0.0.1,port=57840,localport=8080]
+[2026-09-28 13-15-46]INFO: Start connection: Socket[addr=/127.0.0.1,port=36694,localport=8080]
+[2026-09-28 13-15-58]INFO: Recieved from client: "р�����ддщ"
+[2026-09-28 13-15-58]INFO: Sent to client: "р�����ддщ"
+[2026-09-28 13-16-03]INFO: End session: Socket[addr=/127.0.0.1,port=36694,localport=8080]
+[2026-09-28 13-16-03]INFO: Start connection: Socket[addr=/127.0.0.1,port=58360,localport=8080]
+[2026-09-28 13-16-03]INFO: Recieved from client: "р�����ддщ"
+[2026-09-28 13-16-03]INFO: Sent to client: "р�����ддщ"
+[2026-09-28 13-16-11]INFO: End session: Socket[addr=/127.0.0.1,port=58360,localport=8080]
+[2026-09-28 13-33-37]INFO: Start connection: Socket[addr=/127.0.0.1,port=49962,localport=8080]
+[2026-09-28 13-33-48]INFO: Recieved from client: "load test.txt"
+[2026-09-28 13-33-48]INFO: File requested: test.txt
+[2026-09-28 13-33-48]INFO: File sent succesfull: test.txt
+[2026-09-28 13-33-48]INFO: End session: Socket[addr=/127.0.0.1,port=49962,localport=8080]
+[2026-09-28 13-33-48]INFO: Start connection: Socket[addr=/127.0.0.1,port=52906,localport=8080]
+[2026-09-28 13-34-01]INFO: Recieved from client: "load test.txt"
+[2026-09-28 13-34-01]INFO: File requested: test.txt
+[2026-09-28 13-34-01]INFO: File sent succesfull: test.txt
+[2026-09-28 13-34-01]INFO: End session: Socket[addr=/127.0.0.1,port=52906,localport=8080]
+[2026-09-28 13-34-06]INFO: Start connection: Socket[addr=/127.0.0.1,port=55450,localport=8080]
+[2026-09-28 13-34-08]INFO: Recieved from client: "hello"
+[2026-09-28 13-34-08]INFO: Sent to client: "hello"
+[2026-09-28 13-35-01]INFO: End session: Socket[addr=/127.0.0.1,port=55450,localport=8080]
+[2026-09-28 13-35-01]INFO: Start connection: Socket[addr=/127.0.0.1,port=59468,localport=8080]
+[2026-10-25 21-28-03]INFO: Server launched on port: 8080
+[2026-10-25 21-28-10]INFO: Start connection: Socket[addr=/127.0.0.1,port=55554,localport=8080]
+[2026-10-25 21-28-14]INFO: Recieved from client: "hello"
+[2026-10-25 21-28-14]INFO: Sent to client: "hello"
+[2026-10-25 21-28-24]INFO: Recieved from client: "load test.txt"
+[2026-10-25 21-28-24]INFO: File requested: test.txt
+[2026-10-25 21-28-24]INFO: File sent succesfull: test.txt
+[2026-10-25 21-28-24]INFO: End session: Socket[addr=/127.0.0.1,port=55554,localport=8080]

@@ -1,0 +1,426 @@
+[2026-10-12 09-40-17] INFO: UDP server launched on port: 6666
+[2026-10-12 09-40-45] INFO: Start session with client: /127.0.0.1:36306
+[2026-10-12 09-40-45] INFO: Received from client: "fefwfwfwefwf"
+[2026-10-12 09-40-45] INFO: Sent to client: "Echo: fefwfwfwefwf"
+[2026-10-12 09-40-45] INFO: End session with client: /127.0.0.1:36306
+[2026-10-12 09-40-51] INFO: Start session with client: /127.0.0.1:36306
+[2026-10-12 09-40-51] INFO: Received from client: "fwfewfe"
+[2026-10-12 09-40-51] INFO: Sent to client: "Echo: fwfewfe"
+[2026-10-12 09-40-51] INFO: End session with client: /127.0.0.1:36306
+[2026-10-12 09-40-57] INFO: Start session with client: /127.0.0.1:36306
+[2026-10-12 09-40-57] INFO: Received from client: "~"
+[2026-10-12 09-40-57] INFO: Sent to client: "Echo: ~"
+[2026-10-12 09-40-57] INFO: End session with client: /127.0.0.1:36306
+[2026-10-12 09-41-17] INFO: Start session with client: /127.0.0.1:36306
+[2026-10-12 09-41-17] INFO: Received from client: "load fname.txt~"
+[2026-10-12 09-41-17] INFO: File requested: fname.txt~
+[2026-10-12 09-41-17] INFO: Sent to client: "Error: File "fname.txt~" doesn't exist"
+[2026-10-12 09-41-17] WARNING: File can't be found: fname.txt~
+[2026-10-12 09-41-17] INFO: End session with client: /127.0.0.1:36306
+[2026-10-12 09-41-22] INFO: Start session with client: /127.0.0.1:36306
+[2026-10-12 09-41-22] INFO: Received from client: "e"
+[2026-10-12 09-41-22] INFO: Sent to client: "Echo: e"
+[2026-10-12 09-41-22] INFO: End session with client: /127.0.0.1:36306
+[2026-10-12 09-43-56] INFO: Start session with client: /127.0.0.1:54303
+[2026-10-12 09-43-56] INFO: Received from client: "load test.txt"
+[2026-10-12 09-43-56] INFO: File requested: test.txt
+[2026-10-12 09-43-56] INFO: Sent to client: "File begun: test.txt"
+[2026-10-12 09-43-56] INFO: Sent to client: "la finale"
+[2026-10-12 09-43-56] INFO: Sent to client: "ahdbvjnzmdfvsd,fvvd"
+[2026-10-12 09-43-56] INFO: Sent to client: "vvkmdfvkfmvkldfmvd"
+[2026-10-12 09-43-56] INFO: Sent to client: "vdfmvldfvldfvd"
+[2026-10-12 09-43-56] INFO: Sent to client: "vmdkfvmd"
+[2026-10-12 09-43-56] INFO: Sent to client: "We're no strangers to love"
+[2026-10-12 09-43-56] INFO: Sent to client: "You know the rules and so do I"
+[2026-10-12 09-43-56] INFO: Sent to client: "A full commitment's what I'm thinking of"
+[2026-10-12 09-43-56] INFO: Sent to client: "You wouldn't get this from any other guy"
+[2026-10-12 09-43-56] INFO: Sent to client: "I just wanna tell you how I'm feeling"
+[2026-10-12 09-43-56] INFO: Sent to client: "Gotta make you understand"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Sent to client: "We've known each other for so long"
+[2026-10-12 09-43-56] INFO: Sent to client: "Your heart's been aching, but you're too shy to say it"
+[2026-10-12 09-43-56] INFO: Sent to client: "Inside, we both know what's been going on"
+[2026-10-12 09-43-56] INFO: Sent to client: "We know the game, and we're gonna play it"
+[2026-10-12 09-43-56] INFO: Sent to client: "And if you ask me how I'm feeling"
+[2026-10-12 09-43-56] INFO: Sent to client: "Don't tell me you're too blind to see"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Ooh (Give you up)"
+[2026-10-12 09-43-56] INFO: Sent to client: "Ooh-ooh (Give you up)"
+[2026-10-12 09-43-56] INFO: Sent to client: "Ooh (Never gonna give, never gonna give)"
+[2026-10-12 09-43-56] INFO: Sent to client: "Give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Ooh-ooh (Never gonna give, never gonna give)"
+[2026-10-12 09-43-56] INFO: Sent to client: "Give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "We've known each other for so long"
+[2026-10-12 09-43-56] INFO: Sent to client: "Your heart's been aching, but you're too shy to say it"
+[2026-10-12 09-43-56] INFO: Sent to client: "Inside, we both know what's been going on"
+[2026-10-12 09-43-56] INFO: Sent to client: "We know the game, and we're gonna play it"
+[2026-10-12 09-43-56] INFO: Sent to client: "I just wanna tell you how I'm feeling"
+[2026-10-12 09-43-56] INFO: Sent to client: "Gotta make you understand"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 09-43-56] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 09-43-56] INFO: Sent to client: "File end: test.txt"
+[2026-10-12 09-43-56] INFO: File sent successfully: test.txt
+[2026-10-12 09-43-56] INFO: End session with client: /127.0.0.1:54303
+[2026-10-12 10-01-02] INFO: UDP server launched on port: 6666
+[2026-10-12 10-01-16] INFO: Start session with client: /127.0.0.1:46997
+[2026-10-12 10-01-16] INFO: Received from client: "ehco"
+[2026-10-12 10-01-16] INFO: Sent to client: "Echo: ehco"
+[2026-10-12 10-01-16] INFO: End session with client: /127.0.0.1:46997
+[2026-10-12 10-01-53] INFO: Start session with client: /127.0.0.1:46997
+[2026-10-12 10-01-53] INFO: Received from client: "rexit"
+[2026-10-12 10-01-53] INFO: Sent to client: "Echo: rexit"
+[2026-10-12 10-01-53] INFO: End session with client: /127.0.0.1:46997
+[2026-10-12 10-02-05] INFO: UDP server launched on port: 6666
+[2026-10-12 10-02-12] INFO: UDP server launched on port: 6666
+[2026-10-12 10-02-46] INFO: UDP server launched on port: 6666
+[2026-10-12 10-03-05] INFO: Start session with client: /127.0.0.1:40191
+[2026-10-12 10-03-05] INFO: Received from client: "hlelo"
+[2026-10-12 10-03-05] INFO: Sent to client: "Echo: hlelo"
+[2026-10-12 10-03-05] INFO: End session with client: /127.0.0.1:40191
+[2026-10-12 10-03-15] INFO: Start session with client: /127.0.0.1:40191
+[2026-10-12 10-03-15] INFO: Received from client: "load fname.txt"
+[2026-10-12 10-03-15] INFO: File requested: fname.txt
+[2026-10-12 10-03-15] INFO: Sent to client: "Error: File "fname.txt" doesn't exist"
+[2026-10-12 10-03-15] WARNING: File can't be found: fname.txt
+[2026-10-12 10-03-15] INFO: End session with client: /127.0.0.1:40191
+[2026-10-12 10-03-19] INFO: Start session with client: /127.0.0.1:40191
+[2026-10-12 10-03-19] INFO: Received from client: "hyt"
+[2026-10-12 10-03-19] INFO: Sent to client: "Echo: hyt"
+[2026-10-12 10-03-19] INFO: End session with client: /127.0.0.1:40191
+[2026-10-12 10-06-21] INFO: UDP server launched on port: 6666
+[2026-10-12 10-06-31] INFO: Start session with client: /127.0.0.1:35647
+[2026-10-12 10-06-31] INFO: Received from client: "hrllo"
+[2026-10-12 10-06-31] INFO: Sent to client: "Echo: hrllo"
+[2026-10-12 10-06-31] INFO: End session with client: /127.0.0.1:35647
+[2026-10-12 10-06-41] INFO: Start session with client: /127.0.0.1:35647
+[2026-10-12 10-06-41] INFO: Received from client: "load fname.txt"
+[2026-10-12 10-06-41] INFO: File requested: fname.txt
+[2026-10-12 10-06-41] INFO: Sent to client: "Error: File "fname.txt" doesn't exist"
+[2026-10-12 10-06-41] WARNING: File can't be found: fname.txt
+[2026-10-12 10-06-41] INFO: End session with client: /127.0.0.1:35647
+[2026-10-12 10-06-45] INFO: Start session with client: /127.0.0.1:35647
+[2026-10-12 10-06-45] INFO: Received from client: "d"
+[2026-10-12 10-06-45] INFO: Sent to client: "Echo: d"
+[2026-10-12 10-06-45] INFO: End session with client: /127.0.0.1:35647
+[2026-10-12 10-21-19] INFO: UDP server launched on port: 6666
+[2026-10-12 10-21-26] INFO: Start session with client: /127.0.0.1:41409
+[2026-10-12 10-21-26] INFO: Received from client: "hello"
+[2026-10-12 10-21-26] INFO: Sent to client: "Echo: hello"
+[2026-10-12 10-21-26] INFO: End session with client: /127.0.0.1:41409
+[2026-10-12 10-22-32] INFO: UDP server launched on port: 6666
+[2026-10-12 10-22-37] INFO: Start session with client: /127.0.0.1:41071
+[2026-10-12 10-22-37] INFO: Received from client: "h"
+[2026-10-12 10-22-37] INFO: Sent to client: "Echo: h"
+[2026-10-12 10-22-37] INFO: End session with client: /127.0.0.1:41071
+[2026-10-12 10-28-17] INFO: UDP server launched on port: 6666
+[2026-10-12 10-28-24] INFO: Start session with client: /127.0.0.1:47114
+[2026-10-12 10-28-24] INFO: Received from client: "hello"
+[2026-10-12 10-28-24] INFO: Sent to client: "Echo: hello"
+[2026-10-12 10-28-24] INFO: End session with client: /127.0.0.1:47114
+[2026-10-12 10-30-30] INFO: UDP server launched on port: 6666
+[2026-10-12 10-30-35] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-30-35] INFO: Received from client: "Ñ"
+[2026-10-12 10-30-35] INFO: Sent to client: "Echo: Ñ"
+[2026-10-12 10-30-35] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-31-58] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-31-58] INFO: Received from client: "g"
+[2026-10-12 10-31-58] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-31-58] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-31-59] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-31-59] INFO: Received from client: "g"
+[2026-10-12 10-31-59] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-31-59] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Received from client: "g"
+[2026-10-12 10-32-00] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-00] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Received from client: "g"
+[2026-10-12 10-32-00] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-00] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Received from client: "gg"
+[2026-10-12 10-32-00] INFO: Sent to client: "Echo: gg"
+[2026-10-12 10-32-00] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Received from client: "g"
+[2026-10-12 10-32-00] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-00] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-00] INFO: Received from client: "g"
+[2026-10-12 10-32-00] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-00] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Received from client: "g"
+[2026-10-12 10-32-01] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-01] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Received from client: "g"
+[2026-10-12 10-32-01] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-01] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Received from client: "g"
+[2026-10-12 10-32-01] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-01] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-01] INFO: Received from client: "g"
+[2026-10-12 10-32-01] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-01] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Received from client: "g"
+[2026-10-12 10-32-02] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-02] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Received from client: "g"
+[2026-10-12 10-32-02] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-02] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Received from client: "g"
+[2026-10-12 10-32-02] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-02] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Received from client: "g"
+[2026-10-12 10-32-02] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-02] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-02] INFO: Received from client: "g"
+[2026-10-12 10-32-02] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-02] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-03] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-03] INFO: Received from client: "g"
+[2026-10-12 10-32-03] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-03] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-03] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-03] INFO: Received from client: "g"
+[2026-10-12 10-32-03] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-03] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-03] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-03] INFO: Received from client: "g"
+[2026-10-12 10-32-03] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-03] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-04] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-04] INFO: Received from client: "g"
+[2026-10-12 10-32-04] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-04] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-04] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-04] INFO: Received from client: "g"
+[2026-10-12 10-32-04] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-04] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-05] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-05] INFO: Received from client: "g"
+[2026-10-12 10-32-05] INFO: Sent to client: "Echo: g"
+[2026-10-12 10-32-05] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-41] INFO: Start session with client: /127.0.0.1:58339
+[2026-10-12 10-32-41] INFO: Received from client: "gexit"
+[2026-10-12 10-32-41] INFO: Sent to client: "Echo: gexit"
+[2026-10-12 10-32-41] INFO: End session with client: /127.0.0.1:58339
+[2026-10-12 10-32-48] INFO: UDP server launched on port: 6666
+[2026-10-12 10-32-53] INFO: Start session with client: /127.0.0.1:52904
+[2026-10-12 10-32-53] INFO: Received from client: "hello"
+[2026-10-12 10-32-53] INFO: Sent to client: "Echo: hello"
+[2026-10-12 10-32-53] INFO: End session with client: /127.0.0.1:52904
+[2026-10-12 10-33-04] INFO: Start session with client: /127.0.0.1:52904
+[2026-10-12 10-33-04] INFO: Received from client: "load texts.txt"
+[2026-10-12 10-33-04] INFO: File requested: texts.txt
+[2026-10-12 10-33-04] INFO: Sent to client: "Error: File "texts.txt" doesn't exist"
+[2026-10-12 10-33-04] WARNING: File can't be found: texts.txt
+[2026-10-12 10-33-04] INFO: End session with client: /127.0.0.1:52904
+[2026-10-12 10-37-53] INFO: UDP server launched on port: 6666
+[2026-10-12 10-38-11] INFO: Start session with client: /127.0.0.1:59137
+[2026-10-12 10-38-11] INFO: Received from client: "ÑÑÐ´Ð´Ñ"
+[2026-10-12 10-38-11] INFO: Sent to client: "Echo: ÑÑÐ´Ð´Ñ"
+[2026-10-12 10-38-11] INFO: End session with client: /127.0.0.1:59137
+[2026-10-12 10-38-14] INFO: Start session with client: /127.0.0.1:59137
+[2026-10-12 10-38-14] INFO: Received from client: "hello"
+[2026-10-12 10-38-14] INFO: Sent to client: "Echo: hello"
+[2026-10-12 10-38-14] INFO: End session with client: /127.0.0.1:59137
+[2026-10-12 10-38-18] INFO: Start session with client: /127.0.0.1:59137
+[2026-10-12 10-38-18] INFO: Received from client: "load test.txt"
+[2026-10-12 10-38-18] INFO: File requested: test.txt
+[2026-10-12 10-38-18] INFO: Sent to client: "File begun: test.txt"
+[2026-10-12 10-38-18] INFO: Sent to client: "la finale"
+[2026-10-12 10-38-18] INFO: Sent to client: "ahdbvjnzmdfvsd,fvvd"
+[2026-10-12 10-38-18] INFO: Sent to client: "vvkmdfvkfmvkldfmvd"
+[2026-10-12 10-38-18] INFO: Sent to client: "vdfmvldfvldfvd"
+[2026-10-12 10-38-18] INFO: Sent to client: "vmdkfvmd"
+[2026-10-12 10-38-18] INFO: Sent to client: "We're no strangers to love"
+[2026-10-12 10-38-18] INFO: Sent to client: "You know the rules and so do I"
+[2026-10-12 10-38-18] INFO: Sent to client: "A full commitment's what I'm thinking of"
+[2026-10-12 10-38-18] INFO: Sent to client: "You wouldn't get this from any other guy"
+[2026-10-12 10-38-18] INFO: Sent to client: "I just wanna tell you how I'm feeling"
+[2026-10-12 10-38-18] INFO: Sent to client: "Gotta make you understand"
+[2026-10-12 10-38-18] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 10-38-18] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 10-38-18] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 10-38-18] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 10-38-18] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 10-38-18] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 10-38-18] INFO: Sent to client: "We've known each other for so long"
+[2026-10-12 10-38-18] INFO: Sent to client: "Your heart's been aching, but you're too shy to say it"
+[2026-10-12 10-38-18] INFO: Sent to client: "Inside, we both know what's been going on"
+[2026-10-12 10-38-19] INFO: Sent to client: "We know the game, and we're gonna play it"
+[2026-10-12 10-38-19] INFO: Sent to client: "And if you ask me how I'm feeling"
+[2026-10-12 10-38-19] INFO: Sent to client: "Don't tell me you're too blind to see"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Ooh (Give you up)"
+[2026-10-12 10-38-19] INFO: Sent to client: "Ooh-ooh (Give you up)"
+[2026-10-12 10-38-19] INFO: Sent to client: "Ooh (Never gonna give, never gonna give)"
+[2026-10-12 10-38-19] INFO: Sent to client: "Give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "Ooh-ooh (Never gonna give, never gonna give)"
+[2026-10-12 10-38-19] INFO: Sent to client: "Give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "We've known each other for so long"
+[2026-10-12 10-38-19] INFO: Sent to client: "Your heart's been aching, but you're too shy to say it"
+[2026-10-12 10-38-19] INFO: Sent to client: "Inside, we both know what's been going on"
+[2026-10-12 10-38-19] INFO: Sent to client: "We know the game, and we're gonna play it"
+[2026-10-12 10-38-19] INFO: Sent to client: "I just wanna tell you how I'm feeling"
+[2026-10-12 10-38-19] INFO: Sent to client: "Gotta make you understand"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna give you up"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna let you down"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna run around and desert you"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna make you cry"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna say goodbye"
+[2026-10-12 10-38-19] INFO: Sent to client: "Never gonna tell a lie and hurt you"
+[2026-10-12 10-38-19] INFO: Sent to client: "File end: test.txt"
+[2026-10-12 10-38-19] INFO: File sent successfully: test.txt
+[2026-10-12 10-38-19] INFO: End session with client: /127.0.0.1:59137
+[2026-10-12 10-39-37] INFO: UDP server launched on port: 6666
+[2026-10-12 10-40-36] INFO: UDP server launched on port: 6666
+[2026-10-12 10-40-45] INFO: Start session with client: /127.0.0.1:39928
+[2026-10-12 10-40-45] INFO: Received from client: "hello"
+[2026-10-12 10-40-46] INFO: Sent to client: "Echo: hello"
+[2026-10-12 10-40-46] INFO: End session with client: /127.0.0.1:39928
+[2026-10-12 10-40-58] INFO: Start session with client: /127.0.0.1:39928
+[2026-10-12 10-40-58] INFO: Received from client: "load etst.txt"
+[2026-10-12 10-40-58] INFO: File requested: etst.txt
+[2026-10-12 10-40-58] INFO: Sent to client: "Error: File "etst.txt" doesn't exist"
+[2026-10-12 10-40-58] WARNING: File can't be found: etst.txt
+[2026-10-12 10-40-58] INFO: End session with client: /127.0.0.1:39928
+[2026-10-12 10-42-26] INFO: Start session with client: /127.0.0.1:39928
+[2026-10-12 10-42-26] INFO: Received from client: "ÑÑÑÐµ"
+[2026-10-12 10-42-26] INFO: Sent to client: "Echo: ÑÑÑÐµ"
+[2026-10-12 10-42-26] INFO: End session with client: /127.0.0.1:39928
+[2026-10-12 12-27-20] INFO: UDP server launched on port: 6666
+[2026-10-12 12-28-06] INFO: Start session with client: /127.0.0.1:46901
+[2026-10-12 12-28-06] INFO: Received from client: "hol"
+[2026-10-12 12-28-06] INFO: Sent to client: "Echo: hol"
+[2026-10-12 12-28-06] INFO: End session with client: /127.0.0.1:46901
+[2026-10-12 12-28-15] INFO: Start session with client: /127.0.0.1:46901
+[2026-10-12 12-28-15] INFO: Received from client: "hello"
+[2026-10-12 12-28-15] INFO: Sent to client: "Echo: hello"
+[2026-10-12 12-28-15] INFO: End session with client: /127.0.0.1:46901
+[2026-10-12 12-28-24] INFO: Start session with client: /127.0.0.1:46901
+[2026-10-12 12-28-24] INFO: Received from client: "load test.tt"
+[2026-10-12 12-28-24] INFO: File requested: test.tt
+[2026-10-12 12-28-24] INFO: Sent to client: "Error: File "test.tt" doesn't exist"
+[2026-10-12 12-28-24] WARNING: File can't be found: test.tt
+[2026-10-12 12-28-24] INFO: End session with client: /127.0.0.1:46901
+[2026-10-12 12-28-29] INFO: Start session with client: /127.0.0.1:46901
+[2026-10-12 12-28-29] INFO: Received from client: "v"
+[2026-10-12 12-28-29] INFO: Sent to client: "Echo: v"
+[2026-10-12 12-28-29] INFO: End session with client: /127.0.0.1:46901
+[2026-10-12 12-29-40] INFO: Start session with client: /127.0.0.1:54193
+[2026-10-12 12-29-40] INFO: Received from client: "load et"
+[2026-10-12 12-29-40] INFO: File requested: et
+[2026-10-12 12-29-40] INFO: Sent to client: "Error: File "et" doesn't exist"
+[2026-10-12 12-29-40] WARNING: File can't be found: et
+[2026-10-12 12-29-40] INFO: End session with client: /127.0.0.1:54193
+[2026-10-12 12-29-42] INFO: Start session with client: /127.0.0.1:54193
+[2026-10-12 12-29-42] INFO: Received from client: "c"
+[2026-10-12 12-29-42] INFO: Sent to client: "Echo: c"
+[2026-10-12 12-29-42] INFO: End session with client: /127.0.0.1:54193
+[2026-10-12 12-29-47] INFO: Start session with client: /127.0.0.1:37679
+[2026-10-12 12-29-47] INFO: Received from client: "load test.txt"
+[2026-10-12 12-29-47] INFO: File requested: test.txt
+[2026-10-12 12-29-47] INFO: Sent to client: "File begun: test.txt"
+[2026-10-12 12-29-47] INFO: Sent to client: ""
+[2026-10-12 12-29-47] INFO: Sent to client: "I wish the ring had never come to me. I wish none of this had happened."
+[2026-10-12 12-29-47] INFO: Sent to client: "Как бы я хотел, чтобы Кольцо никогда ко мне не попадало. Чтобы ничего этого не было!"
+[2026-10-12 12-29-47] INFO: Sent to client: "Gandalf"
+[2026-10-12 12-29-47] INFO: Sent to client: "So do all who live to see such times. But that is not for them to decide. All we have to decide is what to do with the time that is given to us. There are other forces at work in this world Frodo, besides the will of evil. Bilbo was meant to find the Ring. In which case, you were also meant to have it. And that is an encouraging thought."
+[2026-10-12 12-29-47] INFO: Sent to client: "File end: test.txt"
+[2026-10-12 12-29-47] INFO: File sent successfully: test.txt
+[2026-10-12 12-29-47] INFO: End session with client: /127.0.0.1:37679
+[2026-10-25 21-41-19] INFO: UDP server launched on port: 6666
+[2026-10-25 21-41-32] INFO: Start session with client: /127.0.0.1:45497
+[2026-10-25 21-41-32] INFO: Received from client: "hello"
+[2026-10-25 21-41-32] INFO: Sent to client: "Echo: hello"
+[2026-10-25 21-41-32] INFO: End session with client: /127.0.0.1:45497
+[2026-10-25 21-41-39] INFO: Start session with client: /127.0.0.1:45497
+[2026-10-25 21-41-39] INFO: Received from client: "load test.txt"
+[2026-10-25 21-41-39] INFO: File requested: test.txt
+[2026-10-25 21-41-39] INFO: Sent to client: "File begun: test.txt"
+[2026-10-25 21-41-39] INFO: Sent to client: ""
+[2026-10-25 21-41-39] INFO: Sent to client: "I wish the ring had never come to me. I wish none of this had happened."
+[2026-10-25 21-41-39] INFO: Sent to client: "Как бы я хотел, чтобы Кольцо никогда ко мне не попадало. Чтобы ничего этого не было!"
+[2026-10-25 21-41-39] INFO: Sent to client: "Gandalf"
+[2026-10-25 21-41-39] INFO: Sent to client: "So do all who live to see such times. But that is not for them to decide. All we have to decide is what to do with the time that is given to us. There are other forces at work in this world Frodo, besides the will of evil. Bilbo was meant to find the Ring. In which case, you were also meant to have it. And that is an encouraging thought."
+[2026-10-25 21-41-39] INFO: Sent to client: "File end: test.txt"
+[2026-10-25 21-41-39] INFO: File sent successfully: test.txt
+[2026-10-25 21-41-39] INFO: End session with client: /127.0.0.1:45497
