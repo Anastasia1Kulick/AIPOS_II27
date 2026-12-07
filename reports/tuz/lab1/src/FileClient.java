@@ -14,12 +14,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
-/**
- * TCP-клиент задания 2.
- * Соединение открывает команда {@code connect <адрес> <порт>}.
- * Набранная строка уходит на сервер по PgUp.
- * В client.log пишутся начало и конец соединения и строки, принятые от сервера.
- */
+
 public final class FileClient {
 
     private static final Logger LOG = Logger.getLogger(FileClient.class.getName());

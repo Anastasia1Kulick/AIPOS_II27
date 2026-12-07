@@ -13,10 +13,6 @@ import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 import java.nio.charset.StandardCharsets;
 
-/**
- * Чтение строки с клавиатуры. В консоли строка возвращается по PgUp.
- * Если raw-режим недоступен, строка возвращается по Enter.
- */
 public final class RawConsole implements Closeable {
 
     private static final int STD_INPUT_HANDLE = -10;

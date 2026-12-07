@@ -17,10 +17,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
-/**
- * TCP-сервер задания 2: по команде {@code save <имя файла>} записывает
- * последующий поток символов в файл до маркера {@code #end##}.
- */
+
 public final class FileServer {
 
     public static final int PORT = 8080;
