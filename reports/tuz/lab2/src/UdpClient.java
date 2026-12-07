@@ -1,3 +1,5 @@
+package tuz.lab2.src;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.DatagramPacket;
