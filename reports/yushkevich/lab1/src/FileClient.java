@@ -19,7 +19,7 @@ import java.util.logging.*;
 public class FileClient {
     // Адрес сервера по умолчанию
     public static final String DEFAULT_HOST = "127.0.0.1";
-    // Порт по умолчанию
+    
     public static final int DEFAULT_PORT = FileServer.PORT;
     // Логгер класса. Записи попадают в server.log и в консоль
     private static final Logger logger = Logger.getLogger(FileClient.class.getName());
