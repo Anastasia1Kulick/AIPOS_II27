@@ -1,0 +1,16 @@
+# lab5-b practice RIP
+
+R1:
+router rip
+ network 192.168.1.0
+ network 10.0.0.0
+
+R2:
+router rip
+ network 192.168.2.0
+ network 10.0.0.0
+
+R3:
+router rip
+ network 192.168.3.0
+ network 10.0.0.0
