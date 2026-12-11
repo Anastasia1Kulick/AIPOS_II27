@@ -1,0 +1,11 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:08:17 2026 as: nmap -sT -Pn --top-ports 100 -oN /tmp/nmap_lab8/4_connect.txt scanme.nmap.org
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up (0.00034s latency).
+Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
+Not shown: 97 filtered tcp ports (no-response)
+PORT    STATE SERVICE
+53/tcp  open  domain
+80/tcp  open  http
+443/tcp open  https
+
+# Nmap done at Fri Dec 11 09:08:20 2026 -- 1 IP address (1 host up) scanned in 2.22 seconds

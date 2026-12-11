@@ -1,0 +1,8 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:08:20 2026 as: nmap -sF -Pn --top-ports 50 --host-timeout 60s -oN /tmp/nmap_lab8/4_fin.txt scanme.nmap.org
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up.
+Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
+All 50 scanned ports on scanme.nmap.org (45.33.32.156) are in ignored states.
+Not shown: 50 open|filtered tcp ports (no-response)
+
+# Nmap done at Fri Dec 11 09:08:31 2026 -- 1 IP address (1 host up) scanned in 11.11 seconds

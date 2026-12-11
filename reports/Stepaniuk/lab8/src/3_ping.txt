@@ -1,0 +1,7 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:08:12 2026 as: nmap -sn -oN /tmp/nmap_lab8/3_ping.txt 172.30.0.0/24
+Nmap scan report for 172.30.0.1
+Host is up (0.00010s latency).
+MAC Address: E6:75:7F:75:29:C2 (Unknown)
+Nmap scan report for 172.30.0.2
+Host is up.
+# Nmap done at Fri Dec 11 09:08:14 2026 -- 256 IP addresses (2 hosts up) scanned in 1.89 seconds
