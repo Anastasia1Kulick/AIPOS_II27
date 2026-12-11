@@ -1,0 +1,9 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:11:08 2026 as: nmap -sO -Pn --host-timeout 45s -oN /tmp/nmap_lab8/5_4_proto.txt 172.30.0.1
+Nmap scan report for 172.30.0.1
+Host is up (0.49s latency).
+Not shown: 255 open|filtered n/a protocols (no-response)
+PROTOCOL STATE SERVICE
+6        open  tcp
+MAC Address: E6:75:7F:75:29:C2 (Unknown)
+
+# Nmap done at Fri Dec 11 09:11:40 2026 -- 1 IP address (1 host up) scanned in 31.22 seconds

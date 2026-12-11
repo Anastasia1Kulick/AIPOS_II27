@@ -1,0 +1,21 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:09:53 2026 as: nmap -sS -sV -Pn --top-ports 50 --version-light --host-timeout 60s -oN /tmp/nmap_lab8/5_2_ports.txt scanme.nmap.org
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up (0.00026s latency).
+Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
+Not shown: 47 filtered tcp ports (no-response)
+PORT    STATE SERVICE    VERSION
+53/tcp  open  tcpwrapped
+80/tcp  open  ssl/http?
+443/tcp open  https?
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port443-TCP:V=7.94SVN%I=2%D=12/11%Time=6B1BBDE8%P=x86_64-pc-linux-gnu%r
+SF:(SSLSessionReq,9A,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nServer:\x20Pin
+SF:gora\r\nDate:\x20Fri,\x2011\x20Dec\x202026\x2009:10:00\x20GMT\r\nConten
+SF:t-Length:\x200\r\nCache-Control:\x20private,\x20no-store\r\nConnection:
+SF:\x20close\r\n\r\n")%r(SSLv23SessionReq,9A,"HTTP/1\.1\x20400\x20Bad\x20R
+SF:equest\r\nServer:\x20Pingora\r\nDate:\x20Fri,\x2011\x20Dec\x202026\x200
+SF:9:10:05\x20GMT\r\nContent-Length:\x200\r\nCache-Control:\x20private,\x2
+SF:0no-store\r\nConnection:\x20close\r\n\r\n");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Dec 11 09:10:38 2026 -- 1 IP address (1 host up) scanned in 45.88 seconds

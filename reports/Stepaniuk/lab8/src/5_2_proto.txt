@@ -1,0 +1,6 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:09:07 2026 as: nmap -sO -Pn --host-timeout 45s -oN /tmp/nmap_lab8/5_2_proto.txt scanme.nmap.org
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up.
+Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
+Skipping host scanme.nmap.org (45.33.32.156) due to host timeout
+# Nmap done at Fri Dec 11 09:09:53 2026 -- 1 IP address (1 host up) scanned in 45.12 seconds

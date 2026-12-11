@@ -1,0 +1,8 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:08:00 2026 as: nmap -sU --top-ports 30 -Pn -oN /tmp/nmap_lab8/1_udp.txt localhost
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0000040s latency).
+Other addresses for localhost (not scanned): ::1
+All 30 scanned ports on localhost (127.0.0.1) are in ignored states.
+Not shown: 30 closed udp ports (port-unreach)
+
+# Nmap done at Fri Dec 11 09:08:00 2026 -- 1 IP address (1 host up) scanned in 0.17 seconds
