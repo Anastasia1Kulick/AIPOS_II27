@@ -1,0 +1,8 @@
+$ C:\Program Files (x86)\Nmap\nmap.exe -sT -T4 -F -Pn scanme.nmap.org
+
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 18:35 RTZ 2 (ceia)
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up.
+All 100 scanned ports on scanme.nmap.org (45.33.32.156) are filtered
+
+Nmap done: 1 IP address (1 host up) scanned in 23.40 seconds

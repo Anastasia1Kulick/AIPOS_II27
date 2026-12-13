@@ -1,0 +1,8 @@
+$ C:\Program Files (x86)\Nmap\nmap.exe -e eth4 -sT -T4 -F -Pn 192.168.0.177
+
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 18:34 RTZ 2 (ceia)
+Nmap scan report for 192.168.0.177
+Host is up.
+All 100 scanned ports on 192.168.0.177 are filtered
+
+Nmap done: 1 IP address (1 host up) scanned in 22.68 seconds

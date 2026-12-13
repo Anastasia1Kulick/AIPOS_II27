@@ -1,0 +1,10 @@
+$ C:\Program Files (x86)\Nmap\nmap.exe -O -T4 -F --osscan-guess -Pn scanme.nmap.org
+
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 18:35 RTZ 2 (ceia)
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up.
+All 100 scanned ports on scanme.nmap.org (45.33.32.156) are filtered
+Too many fingerprints match this host to give specific OS details
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 18.98 seconds

@@ -1,0 +1,79 @@
+$ C:\Program Files (x86)\Nmap\nmap.exe -e eth4 -sV -T4 -p 22,53,80,443 -Pn 192.168.0.1
+
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 18:33 RTZ 2 (ceia)
+Nmap scan report for 192.168.0.1
+Host is up (0.019s latency).
+
+PORT    STATE  SERVICE    VERSION
+22/tcp  closed ssh
+53/tcp  open   tcpwrapped
+80/tcp  open   http
+443/tcp open   ssl/https
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port80-TCP:V=7.80%I=7%D=12/13%Time=6B1EBADD%P=i686-pc-windows-windows%r
+SF:(GetRequest,104,"HTTP/1\.1\x20404\x20\r\nContent-Type:\x20text/plain\r\
+SF:nX-Download-Options:\x20noopen\r\nX-Frame-Options:\x20SAMEORIGIN\r\nX-X
+SF:SS-Protection:\x201;\x20mode=block\r\nContent-Security-Policy:\x20defau
+SF:lt-src\x20'self'\x20'unsafe-inline'\x20'unsafe-eval'\r\nX-Content-Type-
+SF:Options:\x20nosniff\r\nContent-Length:\x200\r\n\r\n")%r(HTTPOptions,24,
+SF:"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(RTSPRequest,2
+SF:4,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(X11Probe,24
+SF:,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(FourOhFourRe
+SF:quest,104,"HTTP/1\.1\x20404\x20\r\nContent-Type:\x20text/plain\r\nX-Dow
+SF:nload-Options:\x20noopen\r\nX-Frame-Options:\x20SAMEORIGIN\r\nX-XSS-Pro
+SF:tection:\x201;\x20mode=block\r\nContent-Security-Policy:\x20default-src
+SF:\x20'self'\x20'unsafe-inline'\x20'unsafe-eval'\r\nX-Content-Type-Option
+SF:s:\x20nosniff\r\nContent-Length:\x200\r\n\r\n")%r(GenericLines,24,"HTTP
+SF:/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(RPCCheck,24,"HTTP/
+SF:1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(DNSVersionBindReqTC
+SF:P,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(DNSStatu
+SF:sRequestTCP,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%
+SF:r(Help,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(SSL
+SF:SessionReq,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r
+SF:(TerminalServerCookie,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\
+SF:r\n\r\n")%r(TLSSessionReq,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x
+SF:200\r\n\r\n")%r(Kerberos,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x2
+SF:00\r\n\r\n")%r(SMBProgNeg,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x
+SF:200\r\n\r\n")%r(LPDString,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x
+SF:200\r\n\r\n")%r(LDAPSearchReq,24,"HTTP/1\.1\x20405\x20\r\nContent-Lengt
+SF:h:\x200\r\n\r\n")%r(LDAPBindReq,24,"HTTP/1\.1\x20405\x20\r\nContent-Len
+SF:gth:\x200\r\n\r\n")%r(SIPOptions,24,"HTTP/1\.1\x20405\x20\r\nContent-Le
+SF:ngth:\x200\r\n\r\n")%r(LANDesk-RC,24,"HTTP/1\.1\x20405\x20\r\nContent-L
+SF:ength:\x200\r\n\r\n")%r(TerminalServer,24,"HTTP/1\.1\x20405\x20\r\nCont
+SF:ent-Length:\x200\r\n\r\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port443-TCP:V=7.80%T=SSL%I=7%D=12/13%Time=6B1EBAE2%P=i686-pc-windows-wi
+SF:ndows%r(GetRequest,131,"HTTP/1\.1\x20404\x20\r\nContent-Type:\x20text/p
+SF:lain\r\nX-Download-Options:\x20noopen\r\nX-Frame-Options:\x20SAMEORIGIN
+SF:\r\nX-XSS-Protection:\x201;\x20mode=block\r\nContent-Security-Policy:\x
+SF:20default-src\x20'self'\x20'unsafe-inline'\x20'unsafe-eval'\r\nX-Conten
+SF:t-Type-Options:\x20nosniff\r\nStrict-Transport-Security:\x20max-age=315
+SF:36000\r\nContent-Length:\x200\r\n\r\n")%r(HTTPOptions,24,"HTTP/1\.1\x20
+SF:405\x20\r\nContent-Length:\x200\r\n\r\n")%r(FourOhFourRequest,131,"HTTP
+SF:/1\.1\x20404\x20\r\nContent-Type:\x20text/plain\r\nX-Download-Options:\
+SF:x20noopen\r\nX-Frame-Options:\x20SAMEORIGIN\r\nX-XSS-Protection:\x201;\
+SF:x20mode=block\r\nContent-Security-Policy:\x20default-src\x20'self'\x20'
+SF:unsafe-inline'\x20'unsafe-eval'\r\nX-Content-Type-Options:\x20nosniff\r
+SF:\nStrict-Transport-Security:\x20max-age=31536000\r\nContent-Length:\x20
+SF:0\r\n\r\n")%r(tor-versions,24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\
+SF:x200\r\n\r\n")%r(GenericLines,24,"HTTP/1\.1\x20405\x20\r\nContent-Lengt
+SF:h:\x200\r\n\r\n")%r(RTSPRequest,24,"HTTP/1\.1\x20405\x20\r\nContent-Len
+SF:gth:\x200\r\n\r\n")%r(RPCCheck,24,"HTTP/1\.1\x20405\x20\r\nContent-Leng
+SF:th:\x200\r\n\r\n")%r(DNSVersionBindReqTCP,24,"HTTP/1\.1\x20405\x20\r\nC
+SF:ontent-Length:\x200\r\n\r\n")%r(DNSStatusRequestTCP,24,"HTTP/1\.1\x2040
+SF:5\x20\r\nContent-Length:\x200\r\n\r\n")%r(Help,24,"HTTP/1\.1\x20405\x20
+SF:\r\nContent-Length:\x200\r\n\r\n")%r(SSLSessionReq,24,"HTTP/1\.1\x20405
+SF:\x20\r\nContent-Length:\x200\r\n\r\n")%r(TerminalServerCookie,24,"HTTP/
+SF:1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(TLSSessionReq,24,"H
+SF:TTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(Kerberos,24,"HT
+SF:TP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(SMBProgNeg,24,"H
+SF:TTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(X11Probe,24,"HT
+SF:TP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(LPDString,24,"HT
+SF:TP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(LDAPSearchReq,24
+SF:,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n")%r(LDAPBindReq,
+SF:24,"HTTP/1\.1\x20405\x20\r\nContent-Length:\x200\r\n\r\n");
+MAC Address: A8:E9:78:11:F9:90 (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 34.14 seconds

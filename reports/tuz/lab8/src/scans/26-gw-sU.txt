@@ -1,0 +1,31 @@
+$ C:\Program Files (x86)\Nmap\nmap.exe -e eth4 -sU -T4 --top-ports 20 --max-retries 1 -Pn 192.168.0.1
+
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 18:34 RTZ 2 (ceia)
+Warning: 192.168.0.1 giving up on port because retransmission cap hit (1).
+Nmap scan report for 192.168.0.1
+Host is up (0.052s latency).
+
+PORT      STATE         SERVICE
+53/udp    open|filtered domain
+67/udp    open|filtered dhcps
+68/udp    open|filtered dhcpc
+69/udp    open|filtered tftp
+123/udp   open|filtered ntp
+135/udp   closed        msrpc
+137/udp   open|filtered netbios-ns
+138/udp   open|filtered netbios-dgm
+139/udp   open|filtered netbios-ssn
+161/udp   closed        snmp
+162/udp   closed        snmptrap
+445/udp   open|filtered microsoft-ds
+500/udp   closed        isakmp
+514/udp   open|filtered syslog
+520/udp   open|filtered route
+631/udp   closed        ipp
+1434/udp  open|filtered ms-sql-m
+1900/udp  closed        upnp
+4500/udp  closed        nat-t-ike
+49152/udp open|filtered unknown
+MAC Address: A8:E9:78:11:F9:90 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 3.26 seconds
