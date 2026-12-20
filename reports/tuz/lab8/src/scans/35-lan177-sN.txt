@@ -1,0 +1,8 @@
+﻿Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-21 01:57 +0300
+Nmap scan report for 192.168.0.177
+Host is up (0.0075s latency).
+All 100 scanned ports on 192.168.0.177 are in ignored states.
+Not shown: 100 closed tcp ports (reset)
+MAC Address: A8:8F:D9:DB:11:51 (Apple)
+
+Nmap done: 1 IP address (1 host up) scanned in 1.35 seconds

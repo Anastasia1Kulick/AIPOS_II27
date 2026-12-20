@@ -1,9 +1,0 @@
-$ C:\Program Files (x86)\Nmap\nmap.exe -e eth4 -sA -T4 -F -Pn 192.168.0.1
-
-Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 18:33 RTZ 2 (ceia)
-Nmap scan report for 192.168.0.1
-Host is up (0.0039s latency).
-All 100 scanned ports on 192.168.0.1 are unfiltered
-MAC Address: A8:E9:78:11:F9:90 (Unknown)
-
-Nmap done: 1 IP address (1 host up) scanned in 2.13 seconds

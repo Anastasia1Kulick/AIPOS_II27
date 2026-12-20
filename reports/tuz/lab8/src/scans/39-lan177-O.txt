@@ -1,0 +1,15 @@
+﻿Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-21 01:57 +0300
+Nmap scan report for 192.168.0.177
+Host is up (0.023s latency).
+All 100 scanned ports on 192.168.0.177 are in ignored states.
+Not shown: 100 closed tcp ports (reset)
+MAC Address: A8:8F:D9:DB:11:51 (Apple)
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Apple Mac OS X 10.7.X, Apple OS X 10.9.X
+OS CPE: cpe:/o:apple:mac_os_x:10.7.2 cpe:/o:apple:mac_os_x:10.9
+OS details: Apple Mac OS X 10.7.2 (Lion) (Darwin 11.2.0), Apple OS X 10.9 (Mavericks) (Darwin 13.0.0 - 13.0.2)
+Network Distance: 1 hop
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 3.66 seconds

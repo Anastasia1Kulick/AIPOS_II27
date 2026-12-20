@@ -21,7 +21,7 @@
 
 # Лабораторная работа №8
 
-Сканирование выполнено **Nmap 7.993** на **Windows 11** (PowerShell). Скриншоты текущего прогона лежат в `../src/screens/`, по одному файлу на команду. Сканировались только localhost, своя подсеть `192.168.0.0/24` и шлюз этой подсети.
+Сканирование выполнено **Nmap 7.993** на **Windows 11** (PowerShell). Скриншоты прогона по п. 1–4 лежат в `../src/screens/`, текст терминала по п. 5 — в `../src/scans/`. Сканировались только localhost, своя подсеть `192.168.0.0/24` и хосты этой подсети.
 
 ## Цель
 
@@ -322,8 +322,157 @@ Network Distance: 1 hop
 
 ## 5. Хосты №2–5
 
-В домашней сети найдено только три активных адреса (п. 3): шлюз `192.168.0.1`, ПК `192.168.0.140` и устройство `192.168.0.177` (Apple). Полноценно выполнить п. 5 для четырёх хостов №2–5 в этой сети невозможно — не хватает адресов. Хост №2 (`192.168.0.177`) и, при необходимости, сеть лаборатории будут добавлены во второй части скриншотов.
+В домашней сети из 256 адресов активны только три (п. 3): шлюз `192.168.0.1` (хост №1), `192.168.0.177` (Apple) и `192.168.0.140` (свой ПК). Поэтому как хосты №2 и №3 исследованы `.177` и `.140`. Адресов №4–5 в этой сети нет — для их сканирования нужна сеть лаборатории. Выводы по `.177` и `.140` сохранены текстом в `../src/scans/`; все команды запускались с `-Pn`, потому что хосты уже подтверждены `-sn`.
+
+### 5.1 Хост №2 — 192.168.0.177 (Apple, MAC A8:8F:D9:DB:11:51)
+
+```text
+nmap -sA -F -Pn 192.168.0.177                      # scans/30-lan177-sA.txt
+nmap -sO -Pn --max-retries 1 192.168.0.177         # scans/31-lan177-sO.txt
+nmap -sT -F -Pn 192.168.0.177                      # scans/32-lan177-sT.txt
+nmap -sS -F -Pn 192.168.0.177                      # scans/33-lan177-sS.txt
+nmap -sF -F -Pn 192.168.0.177                      # scans/34-lan177-sF.txt
+nmap -sN -F -Pn 192.168.0.177                      # scans/35-lan177-sN.txt
+nmap -sX -F -Pn 192.168.0.177                      # scans/36-lan177-sX.txt
+nmap -sU --top-ports 20 -Pn 192.168.0.177          # scans/37-lan177-sU.txt
+nmap -sV -F -Pn 192.168.0.177                      # scans/38-lan177-sV.txt
+nmap -O -F --osscan-guess -Pn 192.168.0.177        # scans/39-lan177-O.txt
+```
+
+**Firewall (`-sA`):**
+
+```text
+All 100 scanned ports on 192.168.0.177 are in ignored states.
+Not shown: 100 unfiltered tcp ports (reset)
+```
+
+Все 100 портов `unfiltered (reset)`: узел отвечает RST на ACK-пакеты, то есть межсетевого экрана, который отбрасывал бы TCP-пробы, на пути нет. Это подтверждают и `-sT`/`-sS`: все 100 портов `closed (conn-refused)/(reset)`, а не `filtered`.
+
+**Поддерживаемые протоколы (`-sO`):**
+
+```text
+Not shown: 253 open|filtered n/a protocols (no-response)
+PROTOCOL STATE SERVICE
+1        open  icmp
+6        open  tcp
+17       open  udp
+```
+
+На 253 протокола пришёл ICMP «протокол недостижим» — они закрыты. Открыты (поддерживаются хостом) `1/icmp`, `6/tcp`, `17/udp`. Остальные, по которым ответа не было, попали в `open|filtered`: хост (или его стек) не отвечает на них ICMP-ошибкой, поэтому однозначно сказать «поддерживается/не поддерживается» нельзя.
+
+**Порты и службы:**
+
+- `-sT`: `All 100 scanned ports ... ignored states`, `100 closed tcp ports (conn-refused)`;
+- `-sS`: `All 100 scanned ports ... ignored states`, `100 closed tcp ports (reset)`;
+- `-sF`, `-sN`, `-sX`: во всех трёх случаях `All 100 scanned ports ... ignored states`, `100 closed tcp ports (reset)`;
+- `-sU --top-ports 20`: все 20 портов `closed` (53, 67, 68, 69, 123, 135, 137, 138, 139, 161, 162, 445, 500, 514, 520, 631, 1434, 1900, 4500, 49152);
+- `-sV`: `All 100 scanned ports ... ignored states`, `100 closed tcp ports (reset)` — открытых портов нет, версии служб не определяются;
+- RPC-сканирование (`rpcinfo`) не требовалось: порт 111 (portmapper) не открыт, SunRPC-служб нет.
+
+Открытых TCP- и UDP-портов в топ-100/топ-20 нет вообще. FIN/NULL/XMAS здесь не дают преимущества: раз все порты закрыты, любой хост по RFC 793 отвечает на них RST, и все методы показывают `closed`. Выбор «скрытного» метода для такого узла не влияет на результат — быстрее и незаметнее всего `-sS` (полуоткрытое сканирование), при необходимости без предварительного ping — `-Pn`.
+
+**ОС (`-O`):**
+
+```text
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Apple Mac OS X 10.7.X, Apple OS X 10.9.X
+OS CPE: cpe:/o:apple:mac_os_x:10.7.2 cpe:/o:apple:mac_os_x:10.9
+OS details: Apple Mac OS X 10.7.2 (Lion) (Darwin 11.2.0), Apple OS X 10.9 (Mavericks) (Darwin 13.0.0 - 13.0.2)
+Network Distance: 1 hop
+```
+
+Nmap сам предупреждает, что результат ненадёжен: на хосте нет ни одного открытого порта, поэтому отпечаток стека получился неполным. Версии OS X 10.7/10.9 — грубая догадка по косвенным признакам. Достоверно можно сказать только то, что это Apple-устройство: MAC-адрес принадлежит Apple (`A8:8F:D9:DB:11:51`), дистанция 1 hop. Точную модель/ОС по сетевым отпечаткам определить нельзя.
+
+### 5.2 Хост №3 — 192.168.0.140 (свой ПК, Windows 11)
+
+Это тот же компьютер, что сканировался в п. 1–2, но здесь он проверяется по LAN-адресу, как отдельный хост сети.
+
+```text
+nmap -sA -F -Pn 192.168.0.140                      # scans/40-lan140-sA.txt
+nmap -sO -Pn --max-retries 1 192.168.0.140         # scans/41-lan140-sO.txt
+nmap -sT -F -Pn 192.168.0.140                      # scans/42-lan140-sT.txt
+nmap -sS -F -Pn 192.168.0.140                      # scans/43-lan140-sS.txt
+nmap -sF -F -Pn 192.168.0.140                      # scans/44-lan140-sF.txt
+nmap -sN -F -Pn 192.168.0.140                      # scans/45-lan140-sN.txt
+nmap -sX -F -Pn 192.168.0.140                      # scans/46-lan140-sX.txt
+nmap -sU --top-ports 20 -Pn 192.168.0.140          # scans/47-lan140-sU.txt
+nmap -sV -F -Pn 192.168.0.140                      # scans/48-lan140-sV.txt
+nmap -O -F --osscan-guess -Pn 192.168.0.140        # scans/49-lan140-O.txt
+```
+
+**Firewall (`-sA`):**
+
+```text
+All 100 scanned ports on 192.168.0.140 are in ignored states.
+Not shown: 100 unfiltered tcp ports (reset)
+```
+
+Все 100 портов `unfiltered (reset)` — на ACK-пакеты отвечает RST, фильтрации TCP-проб нет.
+
+**Поддерживаемые протоколы (`-sO`):**
+
+```text
+Warning: 192.168.0.140 giving up on port because retransmission cap hit (1).
+Not shown: 248 closed n/a protocols (proto-unreach)
+PROTOCOL STATE         SERVICE
+2        open|filtered igmp
+4        open|filtered ipv4
+6        open          tcp
+17       open          udp
+41       open|filtered ipv6
+50       open|filtered esp
+51       open|filtered ah
+58       open|filtered ipv6-icmp
+```
+
+`6/tcp` и `17/udp` открыты, на 248 протоколов пришёл ICMP «протокол недостижим». Для `igmp` (2), `ipv4` (4), `ipv6` (41), `esp` (50), `ah` (51) и `ipv6-icmp` (58) ответа не было → они `open|filtered`: Windows не отвечает на такие пробы ICMP-ошибкой, поэтому Nmap не может отличить поддержку протокола от молчаливой фильтрации. Предупреждение о ретрансляции означает, что по одному из протоколов исчерпан лимит повторов.
+
+**Порты и службы:**
+
+```text
+PORT     STATE SERVICE
+135/tcp  open  msrpc
+139/tcp  open  netbios-ssn
+445/tcp  open  microsoft-ds
+```
+
+- `-sT`: остальные `97 closed (conn-refused)`;
+- `-sS`: остальные `97 closed (reset)`;
+- `-sF`, `-sN`, `-sX`: `All 100 scanned ports ... ignored states`, `100 closed tcp ports (reset)` — как и на localhost, Windows отвечает RST на нестандартные флаги, поэтому открытые 135/139/445 этими методами не обнаруживаются;
+- `-sU --top-ports 20`: `open|filtered` — 137 (netbios-ns), 138 (netbios-dgm), 500 (isakmp), 1900 (upnp), 4500 (nat-t-ike); остальные 15 `closed`;
+- `-sV`:
+
+```text
+PORT     STATE SERVICE       VERSION
+135/tcp  open  msrpc         Microsoft Windows RPC
+139/tcp  open  netbios-ssn   Microsoft Windows netbios-ssn
+445/tcp  open  microsoft-ds?
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+```
+
+Порт 111 закрыт, поэтому `rpcinfo` не нужен; службы RPC/SMB определены через `-sV`.
+
+**ОС (`-O`):**
+
+```text
+PORT     STATE SERVICE
+135/tcp  open  msrpc
+139/tcp  open  netbios-ssn
+445/tcp  open  microsoft-ds
+Device type: general purpose
+Running: Microsoft Windows 11
+OS CPE: cpe:/o:microsoft:windows_11
+OS details: Microsoft Windows 11 24H2 - 25H2
+Network Distance: 0 hops
+```
+
+Результат совпадает с п. 2: `Microsoft Windows 11 24H2 - 25H2`, 0 hops — это сам сканирующий компьютер. Для Windows оптимален SYN-скан `-sS` (не завершает соединение, меньше записей в журналах), FIN/NULL/XMAS бесполезны, ACK показывает отсутствие фильтрации; `-sV` и `-O` дают версии служб и ОС.
+
+### 5.3 Хосты №4–5
+
+В подсети `192.168.0.0/24` других активных адресов нет (`-sn` находит только `.1`, `.177`, `.140`), поэтому просканировать четыре хоста №2–5 в домашней сети невозможно: `.177` и `.140` — это хосты №2 и №3, а хостов №4 и №5 в ней просто нет. Для их сканирования нужна лабораторная сеть с четырьмя и более хостами помимо шлюза; методика и команды для них те же, что в п. 5.1.
 
 ## Вывод
 
-Nmap 7.993 на Windows 11 корректно отработал по localhost и домашней сети `192.168.0.0/24`. На localhost открыты `135/tcp` (RPC) и `445/tcp` (SMB); `-sT` и `-sS` дают одинаковый результат, ACK показывает отсутствие фильтра, а FIN/NULL/XMAS на Windows бесполезны — стек отвечает RST на все 100 портов. ОС своей машины определена как `Microsoft Windows 11 24H2 - 25H2` (`cpe:/o:microsoft:windows_11`), `-sV` это подтверждает. В сети активны три хоста: шлюз Huawei, устройство Apple и свой ПК. У шлюза открыты `53/tcp` (DNS), `80/tcp` и `443/tcp` (веб-интерфейс Huawei), `53/udp` (DNS); TCP-фильтра нет (ACK — все `unfiltered`), `-sV` видит роутер Huawei, а `-O` ошибочно указывает коммутатор Netgear/Linux. Сравнение методов показало: для TCP лучше всего подходят `-sS`/`-sT`, для скрытной проверки открытых портов на Linux — `-sF` (но с неоднозначностью `open|filtered`), ACK — только для проверки фильтра, UDP всегда даёт много `open|filtered`, а `-sV` и `-O` дают наиболее полную картину, если перепроверять их выводы.
+Nmap 7.993 на Windows 11 корректно отработал по localhost и домашней сети `192.168.0.0/24`. На localhost открыты `135/tcp` (RPC) и `445/tcp` (SMB); `-sT` и `-sS` дают одинаковый результат, ACK показывает отсутствие фильтра, а FIN/NULL/XMAS на Windows бесполезны — стек отвечает RST на все 100 портов. ОС своей машины определена как `Microsoft Windows 11 24H2 - 25H2` (`cpe:/o:microsoft:windows_11`), `-sV` это подтверждает. В сети активны три хоста: шлюз Huawei, устройство Apple `.177` и свой ПК `.140`. У шлюза открыты `53/tcp` (DNS), `80/tcp` и `443/tcp` (веб-интерфейс Huawei), `53/udp` (DNS); TCP-фильтра нет (ACK — все `unfiltered`), `-sV` видит роутер Huawei, а `-O` ошибочно указывает коммутатор Netgear/Linux. Узел `.177` (Apple) фильтра не имеет (ACK — все `unfiltered`), поддерживает ICMP/TCP/UDP, но все 100 TCP- и 20 UDP-портов закрыты; `-O` без открытых портов дал лишь ненадёжную догадку OS X. Свой ПК `.140` по LAN-адресу отдаёт `135/tcp`, `139/tcp`, `445/tcp` (RPC, NetBIOS, SMB), `-sV` и `-O` подтверждают Windows 11; хостов №4–5 в домашней сети нет. Сравнение методов показало: для TCP лучше всего подходят `-sS`/`-sT`, для скрытной проверки открытых портов на Linux — `-sF` (но с неоднозначностью `open|filtered`), ACK — только для проверки фильтра, UDP всегда даёт много `open|filtered`, а `-sV` и `-O` дают наиболее полную картину, если перепроверять их выводы.

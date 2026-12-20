@@ -1,4 +1,0 @@
-$ C:\Program Files (x86)\Nmap\nmap.exe -e eth4 -sV -T4 -F -Pn 192.168.0.140
-
-Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 18:35 RTZ 2 (ceia)
-Nmap done: 1 IP address (0 hosts up) scanned in 3.28 seconds

@@ -1,0 +1,16 @@
+﻿Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-21 01:57 +0300
+Warning: 192.168.0.140 giving up on port because retransmission cap hit (1).
+Nmap scan report for 192.168.0.140
+Host is up (0.000089s latency).
+Not shown: 248 closed n/a protocols (proto-unreach)
+PROTOCOL STATE         SERVICE
+2        open|filtered igmp
+4        open|filtered ipv4
+6        open          tcp
+17       open          udp
+41       open|filtered ipv6
+50       open|filtered esp
+51       open|filtered ah
+58       open|filtered ipv6-icmp
+
+Nmap done: 1 IP address (1 host up) scanned in 2.31 seconds
