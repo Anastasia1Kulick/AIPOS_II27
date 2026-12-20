@@ -21,166 +21,309 @@
 
 # Лабораторная работа №8
 
-Сканирование выполнено Nmap 7.80 на Windows 10. Сырые выводы лежат в `../src/scans/`, по одному файлу на команду. Сканировались только localhost, своя подсеть `192.168.0.0/24` и внешний учебный хост `scanme.nmap.org`.
+Сканирование выполнено **Nmap 7.993** на **Windows 11** (PowerShell). Скриншоты текущего прогона лежат в `../src/screens/`, по одному файлу на команду. Сканировались только localhost, своя подсеть `192.168.0.0/24` и шлюз этой подсети.
 
 ## Цель
 
-Сравнить методы Nmap (connect, SYN, UDP, ACK, FIN/NULL/XMAS, определение ОС и версий) и по состоянию портов понять, где стоит фильтр, а где порт реально открыт.
+Сравнить методы Nmap (connect, SYN, UDP, ACK, FIN/NULL/XMAS, определение версий и ОС) и по состоянию портов понять, где стоит фильтр, а где порт реально открыт.
 
-## 0. Интерфейсы и маршруты
+## 0. Подготовка: версия, интерфейсы, адреса
 
-Перед сканами смотрим, через что машина вообще ходит в сеть (`scans/00-iflist.txt`):
+```text
+nmap --version        # screens/00-nmap-version.png
+ipconfig              # screens/01-ipconfig.png
+```
+
+`nmap --version`: Nmap 7.993, платформа `i686-pc-windows-windows`, сборка с Npcap 1.90, OpenSSL 3.5.9, libssh2, libpcre2.
+
+`ipconfig`:
 
 | Интерфейс | Адрес | Назначение |
 |-----------|-------|------------|
-| `eth4` | 192.168.0.140/24 | домашняя сеть, шлюз 192.168.0.1 |
-| `eth0` | 26.118.111.176/8 | Radmin VPN |
-| `tun0` | IPv6-туннель | — |
-| `eth6` | 172.22.32.1/20 | Hyper-V, не открывается через Npcap |
+| «Беспроводная сеть» (Wi-Fi) | 192.168.0.140/24, шлюз 192.168.0.1 | домашняя сеть |
+| Radmin VPN | 26.118.111.176/8, шлюз 26.0.0.1 | VPN |
+| vEthernet (Default Switch) | 172.17.64.1/20 | Hyper-V |
+| Teredo | 2001:0:14c9:... | IPv6-туннель |
+| Ethernet, *9, *10, Bluetooth | среда передачи недоступна | отключены |
 
-По умолчанию трафик в интернет идёт через `eth4` (метрика 35), резерв — через `eth0`. Поэтому сканы своей сети запускались с `-e eth4`, чтобы пакеты не ушли в VPN.
+Отсюда: localhost — `127.0.0.1`, своя подсеть — `192.168.0.0/24`, «хост №1» для п. 4 — шлюз `192.168.0.1`.
 
-## 1. Порты localhost
-
-Команды и файлы:
+## 1. Открытые порты localhost
 
 ```text
-nmap -sT -T4 -F 127.0.0.1            # 10-localhost-sT.txt
-nmap -sS -T4 -F 127.0.0.1            # 11-localhost-sS.txt
-nmap -sU -T4 --top-ports 20 --max-retries 1 127.0.0.1   # 12-localhost-sU.txt
-nmap -sA -T4 -F 127.0.0.1            # 13-localhost-sA.txt
-nmap -sF -T4 -F 127.0.0.1            # 14-localhost-sF.txt
-nmap -sN -T4 -F 127.0.0.1            # 15-localhost-sN.txt
-nmap -sX -T4 -F 127.0.0.1            # 16-localhost-sX.txt
+nmap -sT -F 127.0.0.1                     # 02-localhost-sT.png
+nmap -sS -F 127.0.0.1                     # 03-localhost-sS.png
+nmap -sU --top-ports 20 127.0.0.1         # 04-localhost-sU.png
+nmap -sA -F 127.0.0.1                     # 05-localhost-sA.png
+nmap -sF -F 127.0.0.1                     # 06-localhost-sF.png
+nmap -sN -F 127.0.0.1                     # 07-localhost-sN.png
+nmap -sX -F 127.0.0.1                     # 08-localhost-sX.png
 ```
 
-Connect и SYN нашли одно и то же — `135/tcp msrpc` и `445/tcp microsoft-ds`. Но пометки остальных портов разные: connect пишет `98 filtered`, SYN пишет `98 closed`. На loopback пакет не выходит из машины, и разница только в том, как Windows отвечает на подключение через стек и на сырой SYN.
+### 1.1 TCP connect (`-sT`) и TCP SYN (`-sS`)
 
-ACK показал все 100 портов `unfiltered` — как и положено, он только проверяет, отвечает ли хост на TCP вообще.
+Оба метода дали одинаковый список открытых портов:
 
-FIN, NULL и XMAS дали все 100 портов `closed`. Это классика для Windows: неожиданные флаги она встречает RST, поэтому «открытых» портов эти сканы не находят вообще. На Unix-хосте открытый порт на FIN молчит и попал бы в `open|filtered`.
+```text
+PORT     STATE SERVICE
+135/tcp  open  msrpc
+445/tcp  open  microsoft-ds
+```
 
-UDP по 20 популярным портам:
+Разница только в пометке остальных 98 портов:
 
-- `closed`: 53, 67, 68, 69, 123, 135, 138, 139, 161, 162, 445, 514, 520, 631, 1434, 49152;
-- `open|filtered`: 137/udp, 500/udp, 1900/udp, 4500/udp.
+| Метод | Закрытые порты | Как Nmap получил ответ |
+|-------|----------------|------------------------|
+| `-sT` | `98 closed tcp ports (conn-refused)` | полное TCP-соединение через стек ОС, Windows вернула RST на `connect()` |
+| `-sS` | `98 closed tcp ports (reset)` | полуоткрытое соединение: на SYN пришёл RST, на открытые порты — SYN/ACK, после чего Nmap сбросил соединение |
 
-Для UDP это нормальный исход: нет ответа — и «открыт», и «фильтр» выглядят одинаково.
+Оба метода видят одни и те же службы Windows: RPC (`135/tcp`) и SMB (`445/tcp`). `-sS` не устанавливает соединение и меньше заметен в журналах служб, `-sT` работает без прав администратора.
+
+### 1.2 UDP (`-sU --top-ports 20`)
+
+```text
+PORT      STATE          SERVICE
+53/udp    closed         domain
+67/udp    closed         dhcp
+68/udp    closed         dhcp
+69/udp    closed         tftp
+123/udp   open|filtered  ntp
+135/udp   closed         msrpc
+137/udp   open|filtered  netbios-ns
+138/udp   closed         netbios-dgm
+139/udp   closed         netbios-ssn
+161/udp   closed         snmp
+162/udp   closed         snmptrap
+445/udp   closed         microsoft-ds
+500/udp   open|filtered  isakmp
+514/udp   closed         syslog
+520/udp   closed         route
+631/udp   closed         ipp
+1434/udp  closed         ms-sql-m
+1900/udp  open|filtered  upnp
+4500/udp  open|filtered  nat-t-ike
+49152/udp closed         unknown
+```
+
+`closed` — на пустой UDP-пакет пришёл ICMP «порт недостижим». `open|filtered` — ответа не было: для UDP это значит либо служба слушает порт, но не отвечает на пустую датаграмму, либо пакеты режет фильтр. Среди `open|filtered` — типичные для Windows/домашней сети службы: NetBIOS (137), IPsec IKE/NAT-T (500, 4500), SSDP/UPnP (1900), NTP (123).
+
+### 1.3 ACK (`-sA`)
+
+```text
+All 100 scanned ports on localhost (127.0.0.1) are in ignored states.
+Not shown: 100 unfiltered tcp ports (reset)
+```
+
+В Nmap 7.993 вывод для `-sA` изменился по сравнению со старыми версиями: Nmap пишет, что все 100 портов в «ignored states» (он не ищет открытые порты), и отдельно указывает их состояние — `100 unfiltered tcp ports (reset)`. Это означает, что на ACK-пакеты стек ответил RST по всем 100 портам: хост отвечает и никакой пакетный фильтр TCP-пробы не блокирует. Метод по определению не показывает открытые порты, а проверяет наличие фильтра.
+
+### 1.4 FIN (`-sF`), NULL (`-sN`) и XMAS (`-sX`)
+
+Все три сканирования выдали одно и то же:
+
+```text
+All 100 scanned ports on localhost (127.0.0.1) are in ignored states.
+Not shown: 100 closed tcp ports (reset)
+```
+
+`-sF` посылает FIN, `-sN` — пакет без флагов, `-sX` — FIN|PSH|URG. По RFC 793 открытый порт должен такие пакеты игнорировать, а закрытый — отвечать RST. На практике стек Windows отвечает RST даже на «неправильные» флаги, поэтому все 100 портов попали в `closed`, а открытые `135` и `445` не найдены вообще. Для Windows эти методы бесполезны для поиска портов, но сам факт такой реакции — признак ОС Windows (на Linux-хосте открытые порты попали бы в `open|filtered`).
+
+### Сравнение методов
+
+- `-sT` и `-sS` не противоречат друг другу: одни и те же `135/tcp` и `445/tcp`; различается только причина пометки закрытых портов (`conn-refused` против `reset`).
+- `-sA` подтверждает отсутствие фильтра: все 100 портов `unfiltered`, но открытых портов он не показывает.
+- `-sF`, `-sN`, `-sX` на Windows не находят открытые порты — все порты `closed` из-за RST от стека Windows.
+- `-sU` показывает `open|filtered` для 5 портов (123, 137, 500, 1900, 4500) — это неоднозначный результат UDP-сканирования.
 
 ## 2. Операционная система своей машины
 
 ```text
-nmap -O -T4 -F --osscan-guess 127.0.0.1    # 17-localhost-O.txt
-nmap -sV -T4 -F 127.0.0.1                  # 18-localhost-sV.txt
+nmap -O -F 127.0.0.1        # 09-localhost-O.png
+nmap -sV -F 127.0.0.1       # 10-localhost-sV.png
 ```
 
-`-O` дал `Microsoft Windows 10 1607 (96%)`, `Windows 10 1511 (96%)`, `Windows 10 1703 (95%)`. Дистанция 0 hops, точного совпадения нет, но семейство угадано верно.
-
-`-sV` подтвердил: `135/tcp Microsoft Windows RPC`, `445/tcp microsoft-ds?`, `OS: Windows`.
-
-## 3. Живые хосты в своей сети
+`nmap -O -F 127.0.0.1`:
 
 ```text
-nmap -sn -T4 -n --max-retries 1 192.168.0.0/24    # 01-discovery-lan.txt
+Not shown: 98 closed tcp ports (reset)
+PORT     STATE SERVICE
+135/tcp  open  msrpc
+445/tcp  open  microsoft-ds
+Device type: general purpose
+Running: Microsoft Windows 11
+OS CPE: cpe:/o:microsoft:windows_11
+OS details: Microsoft Windows 11 24H2 - 25H2
+Network Distance: 0 hops
 ```
 
-Из 256 адресов ответили трое:
-
-- `192.168.0.1` — шлюз, MAC `A8:E9:78:11:F9:90`;
-- `192.168.0.177` — ещё одно устройство, MAC `A8:8F:D9:DB:11:51`;
-- `192.168.0.140` — этот компьютер.
-
-Попутно проверялись VPN-подсети. В Radmin-сети `26.118.111.0/24` жив только сам VPN-адрес машины (`03-discovery-radmin.txt`), а Hyper-V сеть `172.22.32.0/24` просканировать не удалось: `dnet: Failed to open device eth6` (`02-discovery-hyperv.txt`). Этот отчёт к делу не относится и оставлен только как след попытки.
-
-## 4. Шлюз разными методами
-
-Цель — `192.168.0.1`, интерфейс `-e eth4`.
+`nmap -sV -F 127.0.0.1`:
 
 ```text
-nmap -e eth4 -sT -T4 -F -Pn 192.168.0.1        # 20-gw-sT.txt
-nmap -e eth4 -sS -T4 -F -Pn 192.168.0.1        # 21-gw-sS.txt
-nmap -e eth4 -sA -T4 -F -Pn 192.168.0.1        # 22-gw-sA.txt
-nmap -e eth4 -sF -T4 -F -Pn 192.168.0.1        # 23-gw-sF.txt
-nmap -e eth4 -sV -T4 -p 22,53,80,443 -Pn 192.168.0.1   # 24-gw-sV.txt
-nmap -e eth4 -O -T4 -F --osscan-guess -Pn 192.168.0.1  # 25-gw-O.txt
-nmap -e eth4 -sU -T4 --top-ports 20 --max-retries 1 -Pn 192.168.0.1  # 26-gw-sU.txt
+Not shown: 98 closed tcp ports (reset)
+PORT     STATE SERVICE       VERSION
+135/tcp  open  msrpc         Microsoft Windows RPC
+445/tcp  open  microsoft-ds?
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
 ```
 
-Connect: открыты `53/tcp domain`, `80/tcp http`, `443/tcp https`, остальные 97 — `filtered`.
-SYN: те же три порта, но остальные 97 — `closed`.
-ACK: все 100 портов `unfiltered`.
-FIN: 53, 80, 443 — `open|filtered`, остальные `closed`.
+Пояснение: `-O` сравнивает отпечаток TCP/IP-стека с базой Nmap и даёт семейство и диапазон версий — `Microsoft Windows 11 24H2 - 25H2` (`Network Distance: 0 hops`, то есть это сама сканируемая машина). `-sV` определяет службы по их ответам: `135/tcp` — Microsoft Windows RPC, `445/tcp` — SMB (`microsoft-ds?` — версия не подтверждена), и подтверждает ОС семейства Windows. Вместе методы дают согласованный результат; открытые порты 135 и 445 — стандартные службы Windows.
 
-Набор согласуется: на открытые порты приходит SYN-ACK, на закрытые — RST, а connect-скан большинство портов просто не дожидается и помечает `filtered`. FIN открытые порты не закрывает, поэтому они остаются `open|filtered`.
-
-Версии (`24-gw-sV.txt`):
+## 3. Активные хосты в сети (без сканирования портов)
 
 ```text
-PORT    STATE  SERVICE    VERSION
-22/tcp  closed ssh
-53/tcp  open   tcpwrapped
-80/tcp  open   http
-443/tcp open   ssl/https
+nmap -sn 192.168.0.0/24      # 11-discovery.png
 ```
-
-`22` закрыт, `53` отвечает, но сервис не опознан (`tcpwrapped`). На 80 и 443 Nmap не назвал сервер, зато сохранил отпечаток ответа: `HTTP/1.1 404`, заголовки `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, а на 443 ещё `Strict-Transport-Security`. Это типичная веб-морда роутера.
-
-ОС (`25-gw-O.txt`): `Linux 3.12 - 4.10 (96%)`, `Linux 3.16 (96%)`, `ASUS RT-N56U WAP (Linux 3.4) (95%)`. Дистанция 1 hop. Для домашнего роутера — ожидаемо Linux-прошивка.
-
-UDP (`26-gw-sU.txt`): `open|filtered` — 53, 67, 68, 69, 123, 137, 138, 139, 445, 514, 520, 1434, 49152; `closed` — 135, 161, 162, 500, 631, 1900, 4500. DHCP (67/68) и DNS (53) в списке `open|filtered` логичны для роутера.
-
-## 5. Второе устройство в сети
-
-`192.168.0.177` — не шлюз и не этот ПК:
 
 ```text
-nmap -e eth4 -sT -T4 -F -Pn 192.168.0.177   # 30-lan177-sT.txt
-nmap -e eth4 -sS -T4 -F -Pn 192.168.0.177   # 31-lan177-sS.txt
-nmap -e eth4 -sA -T4 -F -Pn 192.168.0.177   # 32-lan177-sA.txt
-nmap -e eth4 -sV -T4 -F -Pn 192.168.0.177   # 33-lan177-sV.txt
-nmap -e eth4 -O -T4 -F --osscan-guess -Pn 192.168.0.177   # 34-lan177-O.txt
+Nmap scan report for 192.168.0.1
+Host is up (0.015s latency).
+MAC Address: A8:E9:78:11:F9:90 (Huawei Device)
+Nmap scan report for 192.168.0.177
+Host is up (0.073s latency).
+MAC Address: A8:8F:D9:DB:11:51 (Apple)
+Nmap scan report for 192.168.0.140
+Host is up.
+Nmap done: 256 IP addresses (3 hosts up) scanned in 2.76 seconds
 ```
 
-Connect — все 100 портов `filtered`, SYN и `-sV` — все `closed`, ACK — все `unfiltered`. Открытых портов нет. `-O` не смог: `Too many fingerprints match this host`. Устройство живое (отвечает на ARP и RST), но наружу ничего не отдаёт.
+`-sn` выполняет только обнаружение хостов (ICMP echo, TCP ACK/SYN на 80/443, а в локальном сегменте — ARP), порты не сканируются. Поэтому для локальной сети видны MAC-адреса и производители.
 
-## 6. Свой адрес снаружи
+Найдено 3 активных адреса из 256:
+
+| Адрес | MAC | Производитель / что это |
+|-------|-----|--------------------------|
+| 192.168.0.1 | A8:E9:78:11:F9:90 | Huawei Device — шлюз (роутер) |
+| 192.168.0.177 | A8:8F:D9:DB:11:51 | Apple — второе устройство в сети |
+| 192.168.0.140 | — | собственный ПК (Wi-Fi, из `ipconfig`) |
+
+## 4. Хост №1 — шлюз 192.168.0.1 разными методами
 
 ```text
-nmap -e eth4 -sT -T4 -F -Pn 192.168.0.140   # 40-lan140-sT.txt
-nmap -e eth4 -sV -T4 -F -Pn 192.168.0.140   # 41-lan140-sV.txt
+nmap -sT -F 192.168.0.1                   # 12-gw-sT.png
+nmap -sS -F 192.168.0.1                   # 13-gw-sS.png
+nmap -sA -F 192.168.0.1                   # 14-gw-sA.png
+nmap -sF -F 192.168.0.1                   # 15-gw-sF.png
+nmap -sU --top-ports 20 192.168.0.1       # 16-gw-sU.png
+nmap -sV -p 22,53,80,443 192.168.0.1      # 17-gw-sV.png
+nmap -O -F 192.168.0.1                    # 18-gw-O.png
 ```
 
-Connect по своему LAN-адресу: `135/tcp`, `139/tcp`, `445/tcp` открыты, остальные 97 `filtered`. Это те же службы Windows, что и на loopback, плюс NetBIOS 139. Повторный `-sV` в этот раз вернул `0 hosts up` — служба определения версий не дождалась ответов, что для локальной машины под нагрузкой бывает.
-
-## 7. Внешний хост
+### 4.1 TCP connect (`-sT`) и SYN (`-sS`)
 
 ```text
-nmap -sT -T4 -F -Pn scanme.nmap.org          # 50-scanme-sT.txt
-nmap -sV -T4 -p 22,80,443 -Pn scanme.nmap.org # 51-scanme-sV.txt
-nmap -O -T4 -F --osscan-guess -Pn scanme.nmap.org  # 52-scanme-O.txt
+PORT     STATE SERVICE
+53/tcp   open  domain
+80/tcp   open  http
+443/tcp  open  https
 ```
 
-`scanme.nmap.org` резолвится в `45.33.32.156`, хост отвечает на ping, но все 100 портов и конкретно 22/80/443 — `filtered`. Внешний фильтр (или провайдер) не пропускает наши пробы. Поэтому по этому хосту вывод только один: он жив, но с этой сети его порты недоступны.
+- `-sT`: остальные `97 closed tcp ports (conn-refused)`;
+- `-sS`: остальные `97 closed tcp ports (reset)`, MAC `A8:E9:78:11:F9:90 (Huawei Device)`.
 
-## 8. Сводка
+Оба метода находят три открытых порта: DNS (53), HTTP (80) и HTTPS (443). Закрытые порты не отфильтрованы — хост на них отвечает (`conn-refused` / `reset`), то есть на пути к шлюзу нет фильтра, который молча отбрасывал бы SYN. Как и на localhost, `-sS` не завершает соединение и предпочтительнее для скрытности; `-sT` проще и не требует привилегий.
 
-| № | Хост | Открытые порты | Что показали методы |
-|---|------|----------------|---------------------|
-| 1 | 127.0.0.1 | 135, 445 | SYN/connect совпали, FIN/NULL/XMAS бесполезны (Windows), ОС — Windows 10 |
-| 2 | 192.168.0.1 | 53, 80, 443 | connect/SYN — открытые + filtered, FIN — open\|filtered, ACK — всё unfiltered, ОС — Linux-роутер |
-| 3 | 192.168.0.177 | нет | SYN — closed, ACK — unfiltered, ОС не определяется |
-| 4 | 192.168.0.140 | 135, 139, 445 | свой ПК, те же службы Windows |
-| 5 | scanme.nmap.org | нет (filtered) | хост жив, порты режет внешний фильтр |
+### 4.2 ACK (`-sA`)
 
-Практические выводы по методам:
+```text
+All 100 scanned ports on 192.168.0.1 are in ignored states.
+Not shown: 100 unfiltered tcp ports (reset)
+MAC Address: A8:E9:78:11:F9:90 (Huawei Device)
+```
 
-- connect (`-sT`) работает без прав администратора, но на медленных и фильтрующих узлах даёт `filtered` там, где SYN показывает `closed`;
-- SYN (`-sS`) быстрее и точнее, требует Npcap и прав;
-- ACK (`-sA`) не ищет открытые порты, а только отличает фильтр от отсутствия фильтра;
-- FIN/NULL/XMAS против Windows смысла не имеют — всё `closed`;
-- UDP всегда даёт много `open|filtered`, его надо читать осторожно;
-- `-sV` и `-O` полезнее всего на шлюзе: сразу видно веб-интерфейс и Linux-прошивку.
+Как и на localhost, все 100 портов ответили RST на ACK-пакет → все `unfiltered`. Шлюз не скрывает порты межсетевым экраном на уровне TCP: он отвечает на пробы, а не дропает их. Открытые порты ACK-скан не показывает — для этого нужны `-sS`/`-sT`.
+
+### 4.3 FIN (`-sF`)
+
+```text
+Not shown: 97 closed tcp ports (reset)
+PORT     STATE         SERVICE
+53/tcp   open|filtered domain
+80/tcp   open|filtered http
+443/tcp  open|filtered https
+MAC Address: A8:E9:78:11:F9:90 (Huawei Device)
+```
+
+На закрытые порты Linux-хост ответил RST (`closed`), а на открытые порты 53, 80, 443 не ответил ничего, поэтому они попали в `open|filtered`. Это ожидаемое поведение для не-Windows хоста по RFC 793 и косвенно подтверждает, что шлюз работает не на Windows. Результат `open|filtered` сам по себе не доказывает, что порт открыт, поэтому его надо сверять с `-sS`/`-sV`.
+
+### 4.4 UDP (`-sU --top-ports 20`)
+
+```text
+Warning: 192.168.0.1 giving up on port because retransmission cap hit (1).
+
+PORT      STATE          SERVICE
+53/udp    open           domain
+67/udp    open|filtered  dhcp
+68/udp    open|filtered  dhcp
+69/udp    open|filtered  tftp
+123/udp   open|filtered  ntp
+135/udp   open|filtered  msrpc
+137/udp   closed         netbios-ns
+138/udp   open|filtered  netbios-dgm
+139/udp   closed         netbios-ssn
+161/udp   open|filtered  snmp
+162/udp   open|filtered  snmptrap
+445/udp   closed         microsoft-ds
+500/udp   closed         isakmp
+514/udp   open|filtered  syslog
+520/udp   open|filtered  route
+631/udp   closed         ipp
+1434/udp  open|filtered  ms-sql-m
+1900/udp  open|filtered  upnp
+4500/udp  open|filtered  nat-t-ike
+49152/udp open|filtered  unknown
+MAC Address: A8:E9:78:11:F9:90 (Huawei Device)
+```
+
+- `53/udp open` — DNS-сервер шлюза ответил на пробу, поэтому порт точно открыт;
+- `closed` (137, 139, 445, 500, 631) — пришёл ICMP «порт недостижим»;
+- остальные — `open|filtered`: ответа нет, что для UDP неоднозначно. DHCP (67/68), NTP (123), SNMP (161), UPnP (1900), NAT-T (4500) для роутера выглядят логично, но доопределять их нужно `-sV` или ручной проверкой.
+
+Предупреждение `giving up on port because retransmission cap hit (1)` означает, что Nmap перестал повторять запросы к порту после исчерпания лимита ретрансляций; состояние такого порта остаётся неопределённым.
+
+### 4.5 Определение версий (`-sV`)
+
+```text
+PORT     STATE  SERVICE    VERSION
+22/tcp   closed ssh
+53/tcp   open   tcpwrapped
+80/tcp   open   http       Huawei router http admin
+443/tcp  open   ssl/http   Huawei router http admin
+MAC Address: A8:E9:78:11:F9:90 (Huawei Device)
+Service Info: Device: router
+```
+
+`22/tcp` закрыт, `53/tcp` открыт, но сервис не раскрывается (`tcpwrapped` — соединение принимается, но Nmap не получил баннера). На 80 и 443 Nmap определил веб-интерфейс `Huawei router http admin`, на 443 — HTTPS-вариант того же интерфейса. MAC-адрес и OUI производителя подтверждают: это Huawei. Вместе с `Service Info: Device: router` устройство определяется как роутер Huawei.
+
+### 4.6 Определение ОС (`-O`)
+
+```text
+Not shown: 97 closed tcp ports (reset)
+PORT     STATE SERVICE
+53/tcp   open  domain
+80/tcp   open  http
+443/tcp  open  https
+MAC Address: A8:E9:78:11:F9:90 (Huawei Device)
+Device type: switch
+Running: Netgear embedded, Linux 3.X
+OS CPE: cpe:/o:linux:linux_kernel:3.18.24
+OS details: Netgear GS108Tv3, GS110Tv3, or GS308T switch (Linux 3.18.24)
+Network Distance: 1 hop
+```
+
+`-O` отнёс устройство к коммутаторам Netgear с встроенным Linux 3.18.24 и типом `switch`. Это противоречит данным `-sV` (`Huawei router http admin`, `Device: router`) и MAC-адресу Huawei. Объяснение: `-O` сравнивает поведение TCP/IP-стека с базой отпечатков; у встроенных устройств небольшой набор открытых портов (53, 80, 443), и отпечаток стека может совпасть с чужой записью. Более надёжны здесь прямые признаки: MAC OUI `Huawei Device` и HTTP-идентификация `Huawei router http admin`. Поэтому реальное устройство — роутер Huawei, а вердикт `-O` следует считать неточным (`Network Distance: 1 hop` только подтверждает, что шлюз в одном переходе от сканера).
+
+### Сравнение методов на шлюзе
+
+- `-sT` и `-sS` совпали: открыты 53, 80, 443; закрытые порты отвечают `conn-refused`/`reset`, а не молчат — фильтрации на пути нет.
+- `-sA` подтвердил отсутствие TCP-фильтра: все 100 портов `unfiltered`.
+- `-sF` на Linux-хосте дал `open|filtered` для открытых портов и `closed` для закрытых — в отличие от Windows, где FIN-сканирование показывает всё `closed`.
+- `-sU` нашёл открытый DNS `53/udp`; большая часть топа UDP осталась `open|filtered` из-за отсутствия ответа.
+- `-sV` дал самую полезную прикладную информацию: веб-интерфейс Huawei на 80/443 и `tcpwrapped` на 53.
+- `-O` ошибся с вендором (Netgear вместо Huawei) — на встроенных устройствах его надо проверять другими признаками.
+
+## 5. Хосты №2–5
+
+В домашней сети найдено только три активных адреса (п. 3): шлюз `192.168.0.1`, ПК `192.168.0.140` и устройство `192.168.0.177` (Apple). Полноценно выполнить п. 5 для четырёх хостов №2–5 в этой сети невозможно — не хватает адресов. Хост №2 (`192.168.0.177`) и, при необходимости, сеть лаборатории будут добавлены во второй части скриншотов.
 
 ## Вывод
 
-Nmap 7.80 на этой машине корректно отработал по локальной сети. Своя подсеть содержит три живых адреса: шлюз, второе устройство и этот компьютер. У шлюза открыты DNS (53) и веб-интерфейс (80/443), ОС похожа на Linux-прошивку роутера. Второй ПК портов не отдаёт. Сравнение методов показало, что connect и SYN дают разную картину на одном и том же хосте, ACK-скан фильтр не обнаруживает, а FIN/NULL/XMAS на Windows бесполезны. Внешний `scanme.nmap.org` из этой сети полностью отфильтрован, поэтому его результаты в общий вывод по домашней сети не входят.
+Nmap 7.993 на Windows 11 корректно отработал по localhost и домашней сети `192.168.0.0/24`. На localhost открыты `135/tcp` (RPC) и `445/tcp` (SMB); `-sT` и `-sS` дают одинаковый результат, ACK показывает отсутствие фильтра, а FIN/NULL/XMAS на Windows бесполезны — стек отвечает RST на все 100 портов. ОС своей машины определена как `Microsoft Windows 11 24H2 - 25H2` (`cpe:/o:microsoft:windows_11`), `-sV` это подтверждает. В сети активны три хоста: шлюз Huawei, устройство Apple и свой ПК. У шлюза открыты `53/tcp` (DNS), `80/tcp` и `443/tcp` (веб-интерфейс Huawei), `53/udp` (DNS); TCP-фильтра нет (ACK — все `unfiltered`), `-sV` видит роутер Huawei, а `-O` ошибочно указывает коммутатор Netgear/Linux. Сравнение методов показало: для TCP лучше всего подходят `-sS`/`-sT`, для скрытной проверки открытых портов на Linux — `-sF` (но с неоднозначностью `open|filtered`), ACK — только для проверки фильтра, UDP всегда даёт много `open|filtered`, а `-sV` и `-O` дают наиболее полную картину, если перепроверять их выводы.
