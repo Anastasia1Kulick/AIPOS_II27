@@ -14,647 +14,560 @@
 ---
 
 
-# Цель работы:
+## 1. Сканирование localhost
 
-изучение и практическое применение утилиты для сканирования и исследования безопасности сети nmap.
-Рабочее задание
+### 1.1. Сканирование localhost методом TCP SYN
 
-    Получите список открытых портов (TCP и UDP) машины, за которой выполняется лабораторная работа (localhost). Воспользуйтесь несколькими методами сканирования. Сравните результаты.
+**Команда:** `nmap -sS localhost`
 
-    Определите операционную систему этой же машины.
+**Результат:**
 
-    Узнайте адреса активных хостов в сети лаборатории (без сканирования портов).
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:32 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.000031s latency).
+    Other addresses for localhost (not scanned): ::1
+    Not shown: 997 closed tcp ports (reset)
+    PORT     STATE SERVICE
+    135/tcp  open  msrpc
+    445/tcp  open  microsoft-ds
+    9080/tcp open  glrpc
 
-    Просканируйте хост №1, разными методами. Сравните результаты.
+    Nmap done: 1 IP address (1 host up) scanned in 0.19 seconds
 
-    Для четырех хостов (№2-5), выполните следующие действия:
-
-        Определите, защищен ли хост межсетевым экраном.
-
-        Определите поддерживаемые протоколы.
-
-        Выберите оптимальный метод сканирования портов, чтобы избежать обнаружения. Определите открытые и фильтрованные порты и по возможности версии служб.
-
-        Определите операционную систему.
-
-# Ход работы
+---
 
-Лабораторная работа выполняется на физическом ноутбуке под управлением Windows 11.
-Для работы был установлен официальный дистрибутив Nmap для Windows с сайта разработчика (вместе с драйвером Npcap, который необходим для перехвата пакетов и реализации скрытных методов сканирования). Все команды выполнялись в терминале PowerShell или Командной строке (cmd) от имени администратора (обязательное условие для методов -sS, -O и -sA).
-
-
-## Задание 1. Сканирование localhost разными методами
-TCP SYN-сканирование (полуоткрытое)
-
-
-nmap -sS localhost
-```
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:08 +0300
-Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
-Nmap scan report for localhost (127.0.0.1)
-Host is up (0.00098s latency).
-Other addresses for localhost (not scanned): ::1
-Not shown: 997 closed tcp ports (reset)
-PORT     STATE SERVICE
-135/tcp  open  msrpc
-445/tcp  open  microsoft-ds
-5357/tcp open  wsdapi
-
-Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
-```
-Вывод: Метод отправляет SYN-пакеты. В Windows для работы этого метода обязательно должен быть установлен Npcap. Сканирование выявит стандартные службы Windows (например, порты 135, 139, 445).
-TCP connect()-сканирование
-
-
-nmap -sT localhost
-
-```
-C:\Users\LordMegatron>nmap -sT localhost
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:09 +0300
-Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
-Nmap scan report for localhost (127.0.0.1)
-Host is up (0.00022s latency).
-Other addresses for localhost (not scanned): ::1
-Not shown: 997 closed tcp ports (conn-refused)
-PORT     STATE SERVICE
-135/tcp  open  msrpc
-445/tcp  open  microsoft-ds
-5357/tcp open  wsdapi
-
-Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
-```
-Пояснение: Использует стандартный системный вызов Windows. Результаты по открытым портам совпадают с SYN-сканированием.
-UDP-сканирование
-
-
-nmap -sU localhost
-
-```
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-07 01:01 +0300
-Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
-Nmap scan report for localhost (127.0.0.1)
-Host is up (0.00043s latency).
-Other addresses for localhost (not scanned): ::1
-Not shown: 993 closed udp ports (port-unreach)
-PORT     STATE         SERVICE
-137/udp  open|filtered netbios-ns
-500/udp  open|filtered isakmp
-1900/udp open|filtered upnp
-4500/udp open|filtered nat-t-ike
-5050/udp open|filtered mmcc
-5353/udp open|filtered zeroconf
-5355/udp open|filtered llmnr
-
-Nmap done: 1 IP address (1 host up) scanned in 47.33 seconds
-```
-Пояснение: UDP-сканирование в Windows может занять больше времени. Многие порты будут в состоянии open|filtered.
-Комбинированное TCP+UDP
-
-
-nmap -sTU localhost
-
-```
-Stats: 0:00:46 elapsed; 0 hosts completed (1 up), 1 undergoing UDP Scan
-UDP Scan Timing: About 98.32% done; ETC: 23:10 (0:00:01 remaining)
-Stats: 0:00:46 elapsed; 0 hosts completed (1 up), 1 undergoing UDP Scan
-UDP Scan Timing: About 98.49% done; ETC: 23:10 (0:00:01 remaining)
-Nmap scan report for localhost (127.0.0.1)
-Host is up (0.00041s latency).
-Other addresses for localhost (not scanned): ::1
-Not shown: 992 closed udp ports (port-unreach)
-PORT     STATE         SERVICE
-123/udp  open|filtered ntp
-137/udp  open|filtered netbios-ns
-1900/udp open|filtered upnp
-3702/udp open|filtered ws-discovery
-4500/udp open|filtered nat-t-ike
-5050/udp open|filtered mmcc
-5353/udp open|filtered zeroconf
-5355/udp open|filtered llmnr
-
-Nmap done: 1 IP address (1 host up) scanned in 46.49 seconds
-```
-## Задание 2. Определение операционной системы
-Запуск определения ОС
-
-
-nmap -O localhost
-```
-C:\Users\LordMegatron>nmap -O localhost
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:11 +0300
-Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
-Nmap scan report for localhost (127.0.0.1)
-Host is up (0.00082s latency).
-Other addresses for localhost (not scanned): ::1
-Not shown: 997 closed tcp ports (reset)
-PORT     STATE SERVICE
-135/tcp  open  msrpc
-445/tcp  open  microsoft-ds
-5357/tcp open  wsdapi
-Device type: general purpose
-Running: Microsoft Windows 10
-OS CPE: cpe:/o:microsoft:windows_10
-OS details: Microsoft Windows 10 1809 - 21H2
-Network Distance: 0 hops
-
-OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 1.25 seconds
-```
-## Задание 3. Активные хосты в сети 
-
-Для определения своей подсети была использована команда ipconfig, после чего было выполнено ping-сканирование:
-
-
-nmap -sn 192.168.0.0/24
-```
-C:\Users\LordMegatron>nmap -sn 192.168.0.0/24
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:12 +0300
-Nmap scan report for 192.168.0.1 (192.168.0.1)
-Host is up (0.056s latency).
-MAC Address: 50:D4:F7:3E:1D:BC (TP-Link Technologies)
-Nmap scan report for 192.168.0.120 (192.168.0.120)
-Host is up (0.074s latency).
-MAC Address: 34:5A:60:69:38:94 (Micro-Star Intl)
-Nmap scan report for 192.168.0.104 (192.168.0.104)
-Host is up.
-Nmap done: 256 IP addresses (3 hosts up) scanned in 5.12 seconds
-
-```
-
-Пояснение: Утилита oбнаружила активные устрoйства в вашей домашней сети: мой ноутбук, роутер (шлюз) и смартфоны и телевизор.
-## Задание 4. Сканирование Хоста №1 разными методами
-
-В качестве Хоста №1 выступает шлюз по умолчанию (ваш Wi-Fi роутер).
-Примечание: домашние роутеры часто блокируют ICMP-запросы (ping), поэтому используется флаг -Pn.
-
-1. TCP SYN-сканирование
-
-
-nmap -sS -Pn 192.168.0.120
-
-```
-C:\Users\LordMegatron>nmap -sS -Pn 192.168.0.120
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:14 +0300
-Stats: 0:00:18 elapsed; 0 hosts completed (1 up), 1 undergoing SYN Stealth Scan
-SYN Stealth Scan Timing: About 57.46% done; ETC: 23:14 (0:00:12 remaining)
-Nmap scan report for 192.168.0.120 (192.168.0.120)
-Host is up (0.013s latency).
-All 1000 scanned ports on 192.168.0.120 (192.168.0.120) are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
-MAC Address: 34:5A:60:69:38:94 (Micro-Star Intl)
-
-Nmap done: 1 IP address (1 host up) scanned in 26.20 seconds
-```
-
-2. TCP connect
-
-
-nmap -sT -Pn 192.168.0.120
-
-```
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-07 01:09 +0300
-Nmap scan report for 192.168.0.181
-Host is up (0.013s latency).
-Not shown: 991 closed tcp ports (conn-refused)
-PORT     STATE SERVICE
-80/tcp   open  http
-427/tcp  open  svrloc
-443/tcp  open  https
-515/tcp  open  printer
-631/tcp  open  ipp
-5357/tcp open  wsdapi
-9100/tcp open  jetdirect
-9103/tcp open  jetdirect
-9200/tcp open  wap-wsp
-
-Nmap done: 1 IP address (1 host up) scanned in 0.88 seconds
-```
-
-3. ACK-сканирование (проверка фильтрации)
-
-
-nmap -sT -Pn 192.168.0.120
-```
-C:\Users\LordMegatron>nmap -sT -Pn 192.168.0.120
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:15 +0300
-Stats: 0:00:04 elapsed; 0 hosts completed (1 up), 1 undergoing Connect Scan
-Connect Scan Timing: About 2.91% done; ETC: 23:17 (0:02:14 remaining)
-Stats: 0:00:13 elapsed; 0 hosts completed (1 up), 1 undergoing Connect Scan
-Connect Scan Timing: About 10.71% done; ETC: 23:17 (0:02:03 remaining)
-Stats: 0:00:56 elapsed; 0 hosts completed (1 up), 1 undergoing Connect Scan
-Connect Scan Timing: About 35.48% done; ETC: 23:18 (0:01:56 remaining)
-Stats: 0:02:27 elapsed; 0 hosts completed (1 up), 1 undergoing Connect Scan
-Connect Scan Timing: About 59.35% done; ETC: 23:19 (0:01:52 remaining)
-Nmap scan report for 192.168.0.120 (192.168.0.120)
-Host is up.
-All 1000 scanned ports on 192.168.0.120 (192.168.0.120) are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
-
-Nmap done: 1 IP address (1 host up) scanned in 202.17 seconds
-```
-Пояснение: Если порты unfiltered — роутер отвечает, но не блокирует. Если filtered — встроенный межсетевой экран роутера блокирует трафик.
-4. FIN-сканирование
-
-
-nmap -sF -Pn 192.168.0.120
-
-```
-C:\Users\LordMegatron>nmap -sF -Pn 192.168.0.120
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:16 +0300
-Nmap scan report for 192.168.0.120 (192.168.0.120)
-Host is up (0.012s latency).
-All 1000 scanned ports on 192.168.0.120 (192.168.0.120) are in ignored states.
-Not shown: 1000 open|filtered tcp ports (no-response)
-MAC Address: 34:5A:60:69:38:94 (Micro-Star Intl)
-
-Nmap done: 1 IP address (1 host up) scanned in 25.57 seconds
-```
-Задание 5. Сканирование Хостов №2–5
-
-Поскольку в домашней сети может не быть 4 отдельных компьютеров, для выполнения задания были выбраны:
-
-    Хост №2: 192.168.0.1
-
-    Хост №3: 192.168.0.120
-
-    Хост №4: 192.168.0.104
-
-    Хост №5: scanme.nmap.org
-
-
-Хост №5 (scanme.nmap.org — тестовый сервер)
-1. Определите, защищен ли хост межсетевым экраном.
-
-
-nmap -sA -Pn 192.168.0.1
-
-```
-nmap -sA -Pn  192.168.0.1
-
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:33 +0300
-Nmap scan report for 192.168.0.1 (192.168.0.1)
-Host is up (0.013s latency).
-All 1000 scanned ports on 192.168.0.1 (192.168.0.1) are in ignored states.
-Not shown: 1000 unfiltered tcp ports (reset)
-MAC Address: 50:D4:F7:3E:1D:BC (TP-Link Technologies)
-
-Nmap done: 1 IP address (1 host up) scanned in 2.69 seconds
-
-```
-
-2. Определите поддерживаемые протоколы.
-
-
-nmap -sO -Pn 192.168.0.1
-
-```
-nmap -sO -Pn  192.168.0.1
-
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-13 23:47 +0300
-Stats: 0:00:05 elapsed; 0 hosts completed (1 up), 1 undergoing IPProto Scan
-IPProto Scan Timing: About 5.41% done; ETC: 23:48 (0:01:14 remaining)
-Stats: 0:00:05 elapsed; 0 hosts completed (1 up), 1 undergoing IPProto Scan
-IPProto Scan Timing: About 6.25% done; ETC: 23:48 (0:01:13 remaining)
-Stats: 0:00:23 elapsed; 0 hosts completed (1 up), 1 undergoing IPProto Scan
-IPProto Scan Timing: About 6.60% done; ETC: 23:51 (0:03:52 remaining)
-Stats: 0:03:24 elapsed; 0 hosts completed (1 up), 1 undergoing IPProto Scan
-IPProto Scan Timing: About 22.30% done; ETC: 23:53 (0:03:29 remaining)
-Warning: 192.168.0.1 giving up on port because retransmission cap hit (10).
-Stats: 0:07:48 elapsed; 0 hosts completed (1 up), 1 undergoing IPProto Scan
-IPProto Scan Timing: About 34.24% done; ETC: 23:58 (0:03:57 remaining)
-Stats: 0:15:24 elapsed; 0 hosts completed (1 up), 1 undergoing IPProto Scan
-IPProto Scan Timing: About 60.84% done; ETC: 00:05 (0:02:46 remaining)
-Nmap scan report for 192.168.0.1 (192.168.0.1)
-Host is up (0.024s latency).
-Not shown: 193 closed n/a protocols (proto-unreach), 60 open|filtered n/a protocols (no-response)
-PROTOCOL STATE SERVICE
-1        open  icmp
-6        open  tcp
-17       open  udp
-MAC Address: 50:D4:F7:3E:1D:BC (TP-Link Technologies)
-
-Nmap done: 1 IP address (1 host up) scanned in 1038.10 seconds
-
-```
-
-3. Сканирование портов и версий служб.
+### 1.2. Сканирование localhost методом TCP Connect
 
+**Команда:** `nmap -sT localhost`
 
-nmap -sS -sV -Pn 192.168.0.1
+**Результат:**
 
-```
-nmap -sS -sV -Pn 192.168.0.1
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:33 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.000071s latency).
+    Other addresses for localhost (not scanned): ::1
+    Not shown: 997 closed tcp ports (conn-refused)
+    PORT     STATE SERVICE
+    135/tcp  open  msrpc
+    445/tcp  open  microsoft-ds
+    9080/tcp open  glrpc
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:08 +0300
-Stats: 0:00:03 elapsed; 0 hosts completed (1 up), 1 undergoing SYN Stealth Scan
-SYN Stealth Scan Timing: About 74.50% done; ETC: 00:08 (0:00:00 remaining)
-Nmap scan report for 192.168.0.1 (192.168.0.1)
-Host is up (0.015s latency).
-Not shown: 997 closed tcp ports (reset)
-PORT     STATE SERVICE VERSION
-22/tcp   open  ssh     Dropbear sshd 2012.55 (protocol 2.0)
-80/tcp   open  http?
-1900/tcp open  upnp?
-MAC Address: 50:D4:F7:3E:1D:BC (TP-Link Technologies)
-Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+    Nmap done: 1 IP address (1 host up) scanned in 0.16 seconds
 
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 31.94 seconds
+---
 
-```
+### 1.3. Сканирование localhost методом UDP
 
-## 4. Определение операционной системы.
+**Команда:** `nmap -sU --top-ports 100 localhost`
 
+**Результат:**
 
-```
-nmap -O -Pn  192.168.0.1
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:34 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.00014s latency).
+    Other addresses for localhost (not scanned): ::1
+    Not shown: 95 closed udp ports (port-unreach)
+    PORT     STATE         SERVICE
+    123/udp  open|filtered ntp
+    137/udp  open|filtered netbios-ns
+    1900/udp open|filtered upnp
+    4500/udp open|filtered nat-t-ike
+    5353/udp open|filtered zeroconf
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:09 +0300
-Nmap scan report for 192.168.0.1 (192.168.0.1)
-Host is up (0.076s latency).
-Not shown: 997 closed tcp ports (reset)
-PORT     STATE SERVICE
-22/tcp   open  ssh
-80/tcp   open  http
-1900/tcp open  upnp
-MAC Address: 50:D4:F7:3E:1D:BC (TP-Link Technologies)
-Device type: WAP|general purpose
-Running: TP-LINK embedded, Linux 2.6.X
-OS CPE: cpe:/h:tp-link:tl-wa801nd cpe:/o:linux:linux_kernel:2.6.36
-OS details: TP-LINK TL-WA801ND WAP (Linux 2.6.36)
-Network Distance: 1 hop
+    Nmap done: 1 IP address (1 host up) scanned in 1.44 seconds
 
-OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 6.58 seconds
+---
 
+### 1.4. Сканирование localhost методом ACK
 
-```
+**Команда:** `nmap -sA localhost`
 
+**Результат:**
 
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:35 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.0000060s latency).
+    Other addresses for localhost (not scanned): ::1
+    All 1000 scanned ports on localhost (127.0.0.1) are in ignored states.
+    Not shown: 1000 unfiltered tcp ports (reset)
 
-1. Определите, защищен ли хост межсетевым экраном
+    Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
 
-nmap -sA -Pn 192.168.0.120
+---
 
-```
-nmap -sA -Pn  192.168.0.104
+### 1.5. Сканирование localhost методом FIN
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:11 +0300
-Nmap scan report for 192.168.0.104 (192.168.0.104)
-Host is up (0.00014s latency).
-All 1000 scanned ports on 192.168.0.104 (192.168.0.104) are in ignored states.
-Not shown: 1000 unfiltered tcp ports (reset)
+**Команда:** `nmap -sF localhost`
 
-Nmap done: 1 IP address (1 host up) scanned in 2.71 seconds
+**Результат:**
 
-```
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:36 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.0000060s latency).
+    Other addresses for localhost (not scanned): ::1
+    All 1000 scanned ports on localhost (127.0.0.1) are in ignored states.
+    Not shown: 1000 closed tcp ports (reset)
 
-2. Определите поддерживаемые протоколы.
+    Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
 
+---
 
-nmap -sO -Pn 192.168.0.120
+### 1.6. Сканирование localhost методом NULL
 
-```
+**Команда:** `nmap -sN localhost`
 
-nmap -sO -Pn  192.168.0.104
+**Результат:**
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:11 +0300
-Nmap scan report for 192.168.0.104 (192.168.0.104)
-Host is up (0.0011s latency).
-Not shown: 249 closed n/a protocols (proto-unreach)
-PROTOCOL STATE         SERVICE
-1        open          icmp
-2        open|filtered igmp
-6        open          tcp
-17       open          udp
-50       open|filtered esp
-51       open|filtered ah
-58       open|filtered ipv6-icmp
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:37 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.000012s latency).
+    Other addresses for localhost (not scanned): ::1
+    All 1000 scanned ports on localhost (127.0.0.1) are in ignored states.
+    Not shown: 1000 closed tcp ports (reset)
 
-Nmap done: 1 IP address (1 host up) scanned in 2.46 seconds
+    Nmap done: 1 IP address (1 host up) scanned in 0.14 seconds
 
-```
+**Пояснение:** NULL-сканирование отправляет пакет без флагов. Результат идентичен FIN-сканированию — все порты закрыты. Это дополнительно подтверждает, что на машине установлена Windows.
 
+---
 
+### 1.7. Сканирование localhost методом Xmas Tree
 
-3. Выберите оптимальный метод сканирования портов, чтобы избежать обнаружения.
+**Команда:** `nmap -sX localhost`
 
+**Результат:**
 
-nmap -sS -sV -Pn 192.168.0.120
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:38 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.0000060s latency).
+    Other addresses for localhost (not scanned): ::1
+    All 1000 scanned ports on localhost (127.0.0.1) are in ignored states.
+    Not shown: 1000 closed tcp ports (reset)
 
-```
-nmap -sS -sV -Pn 192.168.0.104
+    Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:11 +0300
-Nmap scan report for 192.168.0.104 (192.168.0.104)
-Host is up (0.0000040s latency).
-Not shown: 996 closed tcp ports (reset)
-PORT     STATE SERVICE       VERSION
-135/tcp  open  msrpc         Microsoft Windows RPC
-139/tcp  open  netbios-ssn   Microsoft Windows netbios-ssn
-445/tcp  open  microsoft-ds?
-5357/tcp open  wsdapi?
-Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+---
 
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 11.43 seconds
+### Сравнение методов сканирования localhost
 
+| Метод | Открытые порты | Закрытые | Примечание |
+|-------|----------------|----------|------------|
+| TCP SYN | 135, 445, 9080 | 997 | Полуоткрытое, требует прав администратора |
+| TCP Connect | 135, 445, 9080 | 997 | Полное соединение, не требует прав |
+| UDP (top-100) | 123, 137, 1900, 4500, 5353 (open\|filtered) | 95 | Медленное, статус неоднозначен |
+| ACK | — | 1000 unfiltered | Проверяет firewall, не открытые порты |
+| FIN | 0 | 1000 | Не работает с Windows |
+| NULL | 0 | 1000 | Не работает с Windows |
+| Xmas Tree | 0 | 1000 | Не работает с Windows |
 
-```
+---
 
-Пояснение: Использовано скрытное SYN-сканирование с определением версий. Обычно на роутерах открыты порты 80 (веб-интерфейс управления) и 53 (DNS).
+## 2. Определение операционной системы localhost
 
-4. Определите операционную систему.
+**Команда:** `nmap -O localhost`
 
+**Результат:**
 
-nmap -O -Pn 192.168.0.120
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:39 +0300
+    Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.00025s latency).
+    Other addresses for localhost (not scanned): ::1
+    Not shown: 997 closed tcp ports (reset)
+    PORT     STATE SERVICE
+    135/tcp  open  msrpc
+    445/tcp  open  microsoft-ds
+    9080/tcp open  glrpc
+    No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+    TCP/IP fingerprint:
+    OS:SCAN(V=7.993%E=4%D=12/1%OT=135%CT=1%CU=42504%PV=Y%DS=0%DC=L%G=Y%TM=6B0EC
+    OS:E13%P=i686-pc-windows-windows)SEQ(SP=100%GCD=1%ISR=10E%TI=I%CI=I%TS=A)SE
+    OS:Q(SP=102%GCD=1%ISR=10A%CI=I%TS=A)SEQ(SP=105%GCD=1%ISR=10B%CI=I%II=I%TS=A
+    OS:)SEQ(SP=106%GCD=1%ISR=108%TI=I%CI=I%TS=A)SEQ(SP=107%GCD=1%ISR=10A%CI=I%T
+    OS:S=A)OPS(O1=MFFD7NW8ST11%O2=MFFD7NW8ST11%O3=MFFD7NW8NNT11%O4=MFFD7NW8ST11
+    OS:%O5=MFFD7NW8ST11%O6=MFFD7ST11)WIN(W1=FFFF%W2=FFFF%W3=FFFF%W4=FFFF%W5=FFF
+    OS:F%W6=FFFF)ECN(R=Y%DF=Y%T=41%W=FFFF%O=MFFD7NW8NNS%CC=N%Q=)T1(R=Y%DF=Y%T=4
+    OS:1%S=O%A=S+%F=AS%RD=0%Q=)T2(R=Y%DF=Y%T=41%W=0%S=Z%A=S%F=AR%O=%RD=0%Q=)T3(
+    OS:R=Y%DF=Y%T=41%W=0%S=Z%A=O%F=AR%O=%RD=0%Q=)T4(R=Y%DF=Y%T=41%W=0%S=A%A=O%F
+    OS:=R%O=%RD=0%Q=)T5(R=Y%DF=Y%T=41%W=0%S=Z%A=S+%F=AR%O=%RD=0%Q=)T6(R=Y%DF=Y%
+    OS:T=41%W=0%S=A%A=O%F=R%O=%RD=0%Q=)T7(R=Y%DF=Y%T=41%W=0%S=Z%A=S+%F=AR%O=%RD
+    OS:=0%Q=)U1(R=Y%DF=N%T=41%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE
+    OS:(R=N)IE(R=Y%DFI=N%T=41%CD=Z)
 
-```
-nmap -O -Pn  192.168.0.104
+    Network Distance: 0 hops
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:11 +0300
-Nmap scan report for 192.168.0.104
-Host is up (0.00083s latency).
-Not shown: 996 closed tcp ports (reset)
-PORT     STATE SERVICE
-135/tcp  open  msrpc
-139/tcp  open  netbios-ssn
-445/tcp  open  microsoft-ds
-5357/tcp open  wsdapi
-Device type: general purpose
-Running: Microsoft Windows 10
-OS CPE: cpe:/o:microsoft:windows_10
-OS details: Microsoft Windows 10 1809 - 21H2
-Network Distance: 0 hops
+    OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+    Nmap done: 1 IP address (1 host up) scanned in 11.90 seconds
 
-OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 5.78 seconds
+---
 
-```
-### Хост №4 (192.168.0.104)
+## 3. Активные хосты в сети лаборатории
 
-1. Определите, защищен ли хост межсетевым экраном.
+**Команда:** `nmap -sn 192.168.1.0/24`
 
+**Результат:**
 
-nmap -sA -Pn 192.168.0.104
-```
-nmap -sA -Pn  192.168.0.120
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:40 +0300
+    Nmap scan report for RTK_GW.bbrouter (192.168.1.1)
+    Host is up (0.0040s latency).
+    MAC Address: 3C:46:45:52:FC:EC (Shanghai Infinity Wireless Technologies)
+    Nmap scan report for 192.168.1.8
+    Host is up (0.079s latency).
+    MAC Address: D2:A1:5D:2C:48:AA (Unknown)
+    Nmap scan report for 192.168.1.7
+    Host is up.
+    Nmap done: 256 IP addresses (3 hosts up) scanned in 80.77 seconds
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:09 +0300
-Nmap scan report for 192.168.0.120
-Host is up (0.0050s latency).
-All 1000 scanned ports on 192.168.0.120 are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
-MAC Address: 34:5A:60:69:38:94 (Micro-Star Intl)
+---
 
-Nmap done: 1 IP address (1 host up) scanned in 29.70 seconds
+## 4. Сканирование хоста №1 (192.168.1.8) разными методами
 
-```
+### 4.1. Сканирование хоста №1 методом TCP SYN
 
+**Команда:** `nmap -sS -Pn 192.168.1.8`
 
-2. Определите поддерживаемые протоколы.
+**Результат:**
 
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:44 +0300
+    Nmap done: 1 IP address (0 hosts up) scanned in 1.52 seconds
 
-nmap -sO -Pn 192.168.0.104
+**Пояснение:** Хост не ответил на SYN-пакеты. Вероятно, устройство блокирует ICMP и SYN-пробы. Добавлен флаг `-Pn` для пропуска проверки доступности.
 
-```
-nmap -sO -Pn  192.168.0.120
+---
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:10 +0300
-Nmap scan report for 192.168.0.120 (192.168.0.120)
-Host is up (0.012s latency).
-All 256 scanned ports on 192.168.0.120 (192.168.0.120) are in ignored states.
-Not shown: 256 open|filtered n/a protocols (no-response)
-MAC Address: 34:5A:60:69:38:94 (Micro-Star Intl)
+### 4.2. Сканирование хоста №1 методом TCP Connect
 
-Nmap done: 1 IP address (1 host up) scanned in 7.91 seconds
+**Команда:** `nmap -sT -Pn 192.168.1.8`
 
+**Результат:**
 
-```
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:46 +0300
+    Nmap scan report for 192.168.1.8
+    Host is up (0.0068s latency).
+    Not shown: 998 closed tcp ports (conn-refused)
+    PORT      STATE SERVICE
+    49152/tcp open  unknown
+    62078/tcp open  iphone-sync
 
-3. Выберите оптимальный метод сканирования портов, чтобы избежать обнаружения.
+    Nmap done: 1 IP address (1 host up) scanned in 6.74 seconds
 
+---
 
-nmap -sS -sV -Pn 192.168.0.104
+### 4.3. Сканирование хоста №1 методом ACK
 
-```
-nmap -sS -sV -Pn 192.168.0.120
+**Команда:** `nmap -sA -Pn 192.168.1.8`
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:10 +0300
-Nmap scan report for 192.168.0.120
-Host is up (0.012s latency).
-All 1000 scanned ports on 192.168.0.120 are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
-MAC Address: 34:5A:60:69:38:94 (Micro-Star Intl)
+**Результат:**
 
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 29.92 seconds
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:50 +0300
+    Nmap scan report for 192.168.1.8
+    Host is up (0.0068s latency).
+    All 1000 scanned ports on 192.168.1.8 are in ignored states.
+    Not shown: 1000 unfiltered tcp ports (reset)
+    MAC Address: D2:A1:5D:2C:48:AA (Unknown)
 
-```
+    Nmap done: 1 IP address (1 host up) scanned in 6.67 seconds
 
-4. Определите операционную систему.
+---
 
+### 4.4. Сканирование хоста №1 методом FIN
 
-nmap -O -Pn 192.168.0.104
+**Команда:** `nmap -sF -Pn 192.168.1.8`
 
-```
-nmap -O -Pn  192.168.0.120
+**Результат:**
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:10 +0300
-Nmap scan report for 192.168.0.120 (192.168.0.120)
-Host is up (0.012s latency).
-All 1000 scanned ports on 192.168.0.120 (192.168.0.120) are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
-MAC Address: 34:5A:60:69:38:94 (Micro-Star Intl)
-Too many fingerprints match this host to give specific OS details
-Network Distance: 1 hop
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:50 +0300
+    Nmap scan report for 192.168.1.8
+    Host is up (0.0041s latency).
+    Not shown: 998 closed tcp ports (reset)
+    PORT      STATE         SERVICE
+    49152/tcp open|filtered unknown
+    62078/tcp open|filtered iphone-sync
+    MAC Address: D2:A1:5D:2C:48:AA (Unknown)
 
-OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 29.12 seconds
+    Nmap done: 1 IP address (1 host up) scanned in 52.65 seconds
 
-```
+---
 
-### Хост №5 (scanme.nmap.org — Легальный сервер для тестирования)
+### 4.5. Определение версий служб на хосте №1
 
-Этот хост добавлен для демонстрации сканирования защищенного Linux-сервера в интернете.
+**Команда:** `nmap -sV -Pn 192.168.1.8`
 
-1. Определите, защищен ли хост межсетевым экраном.
+**Результат:**
 
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:51 +0300
+    Nmap scan report for 192.168.1.8
+    Host is up (0.0077s latency).
+    Not shown: 998 closed tcp ports (reset)
+    PORT      STATE SERVICE    VERSION
+    49152/tcp open  tcpwrapped
+    62078/tcp open  tcpwrapped
+    MAC Address: D2:A1:5D:2C:48:AA (Unknown)
 
-nmap -sA -Pn scanme.nmap.org
+    Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+    Nmap done: 1 IP address (1 host up) scanned in 10.47 seconds
 
-```
-nmap -sA -Pn  scanme.nmap.org
+---
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:11 +0300
-Failed to resolve "scanme.nmap.org".
-WARNING: No targets were specified, so 0 hosts scanned.
-Nmap done: 0 IP addresses (0 hosts up) scanned in 4.57 seconds
+### Сравнение методов сканирования хоста №1
 
-```
+| Метод | Результат | Примечание |
+|-------|-----------|------------|
+| TCP SYN | Хост не отвечает | Блокирует SYN-пакеты |
+| TCP Connect | 2 открытых порта (49152, 62078) | Прошёл успешно |
+| ACK | 1000 unfiltered | Firewall отсутствует |
+| FIN | 2 open\|filtered | Невозможно точно определить |
+| Version Detection | tcpwrapped | Службы сразу закрывают соединение |
 
+---
 
-2. Определите поддерживаемые протоколы.
+## 5. Хосты №2–№5
 
+### 5.1. Хост №2: Роутер 192.168.1.1 (RTK_GW)
 
-nmap -sO -Pn scanme.nmap.org
+#### 5.1.1. Проверка межсетевого экрана (ACK-сканирование)
 
-```
-nmap -sO -Pn  scanme.nmap.org
+**Команда:** `nmap -sA -Pn 192.168.1.1`
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:11 +0300
-Failed to resolve "scanme.nmap.org".
-WARNING: No targets were specified, so 0 hosts scanned.
-Nmap done: 0 IP addresses (0 hosts up) scanned in 4.56 seconds
+**Результат:**
 
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:53 +0300
+    Nmap scan report for RTK_GW.bbrouter (192.168.1.1)
+    Host is up (0.0034s latency).
+    Not shown: 995 unfiltered tcp ports (reset)
+    PORT    STATE    SERVICE
+    21/tcp  filtered ftp
+    22/tcp  filtered ssh
+    23/tcp  filtered telnet
+    80/tcp  filtered http
+    443/tcp filtered https
+    MAC Address: 3C:46:45:52:FC:EC (Shanghai Infinity Wireless Technologies)
 
-```
+    Nmap done: 1 IP address (1 host up) scanned in 1.80 seconds
 
-3. Выберите оптимальный метод сканирования портов, чтобы избежать обнаружения.
+---
 
+#### 5.1.2. Поддерживаемые IP-протоколы
 
-nmap -sS -sV -Pn scanme.nmap.org
+**Команда:** `nmap -sO -Pn 192.168.1.1`
 
-```
-nmap -sS -sV -Pn scanme.nmap.org
+**Результат:**
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:11 +0300
-Warning: Hostname scanme.nmap.org resolves to 3 IPs. Using 45.33.32.156.
-Nmap scan report for scanme.nmap.org (45.33.32.156)
-Host is up.
-Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f 2d21:209c:4025:807::88
-All 1000 scanned ports on scanme.nmap.org (45.33.32.156) are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:54 +0300
+    Warning: 192.168.1.1 giving up on port because retransmission cap hit (10).
+    Nmap scan report for RTK_GW.bbrouter (192.168.1.1)
+    Host is up (0.0021s latency).
+    Not shown: 246 closed n/a protocols (proto-unreach)
+    PROTOCOL STATE         SERVICE
+    1        open          icmp
+    2        open|filtered igmp
+    4        open|filtered ipv4
+    6        open|filtered tcp
+    17       open          udp
+    39       open|filtered tp++
+    41       open|filtered ipv6
+    47       open|filtered gre
+    136      open|filtered udplite
+    255      open|filtered unknown
+    MAC Address: 3C:46:45:52:FC:EC (Shanghai Infinity Wireless Technologies)
 
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 204.18 seconds
+    Nmap done: 1 IP address (1 host up) scanned in 332.49 seconds
 
-```
-Пояснение: Сервер специально создан для Nmap. Вы увидите открытые порты 22 (SSH) и 80 (HTTP) и их версии.
+---
 
-4. Определите операционную систему.
+#### 5.1.3. Тихое сканирование портов + версии служб
 
+**Команда:** `nmap -sS -sV -Pn 192.168.1.1`
 
-nmap -O -Pn scanme.nmap.org
+**Результат:**
 
-```
-nmap -O -Pn  scanme.nmap.org
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 16:59 +0300
+    Nmap scan report for RTK_GW.bbrouter (192.168.1.1)
+    Host is up (0.0061s latency).
+    Not shown: 994 closed tcp ports (reset)
+    PORT    STATE    SERVICE VERSION
+    21/tcp  filtered ftp
+    22/tcp  filtered ssh
+    23/tcp  filtered telnet
+    53/tcp  open     domain  dnsmasq 2.45
+    80/tcp  filtered http
+    443/tcp filtered https
+    MAC Address: 3C:46:45:52:FC:EC (Shanghai Infinity Wireless Technologies)
 
-Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-14 00:31 +0300
-Warning: Hostname scanme.nmap.org resolves to 2 IPs. Using 45.33.32.156.
-Stats: 0:00:01 elapsed; 0 hosts completed (1 up), 1 undergoing SYN Stealth Scan
-SYN Stealth Scan Timing: About 0.99% done
-Nmap scan report for scanme.nmap.org (45.33.32.156)
-Host is up.
-Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
-All 1000 scanned ports on scanme.nmap.org (45.33.32.156) are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
-Too many fingerprints match this host to give specific OS details
+    Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+    Nmap done: 1 IP address (1 host up) scanned in 8.21 seconds
 
-OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 212.99 seconds
+---
 
-```
+#### 5.1.4. Определение ОС роутера
 
+**Команда:** `nmap -O -Pn 192.168.1.1`
 
-# В ходе выполнения лабораторной работы я изучил и практически применил утилиту nmap для сканирования и исследования безопасности сети. Работа выполнялась в операционной системе Windows 11.
+**Результат:**
+
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 17:00 +0300
+    Nmap scan report for RTK_GW.bbrouter (192.168.1.1)
+    Host is up (0.0020s latency).
+    Not shown: 994 closed tcp ports (reset)
+    PORT    STATE    SERVICE
+    21/tcp  filtered ftp
+    22/tcp  filtered ssh
+    23/tcp  filtered telnet
+    53/tcp  open     domain
+    80/tcp  filtered http
+    443/tcp filtered https
+    MAC Address: 3C:46:45:52:FC:EC (Shanghai Infinity Wireless Technologies)
+    No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+    TCP/IP fingerprint:
+    OS:SCAN(V=7.993%E=4%D=12/1%OT=53%CT=1%CU=30456%PV=Y%DS=1%DC=D%G=Y%M=3C4645%
+    OS:TM=6B0ED307%P=i686-pc-windows-windows)SEQ()SEQ(CI=I)SEQ(CI=I%TS=A)SEQ(TI
+    OS:=Z%TS=A)ECN(R=N)T1(R=N)T1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(
+    OS:R=N)T4(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=0%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z
+    OS:%A=S+%F=AR%O=%RD=0%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=0%Q=)T7(R=Y
+    OS:%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=0%Q=)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RI
+    OS:PL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)
+
+    Network Distance: 1 hop
+
+    OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+    Nmap done: 1 IP address (1 host up) scanned in 18.97 seconds
+
+---
+
+### 5.2. Хост №3: 192.168.1.7 (Windows-машина)
+
+#### 5.2.1. Проверка межсетевого экрана (ACK-сканирование)
+
+**Команда:** `nmap -sA -Pn 192.168.1.7`
+
+**Результат:**
+
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 17:02 +0300
+    Nmap scan report for 192.168.1.7
+    Host is up (0.00039s latency).
+    All 1000 scanned ports on 192.168.1.7 are in ignored states.
+    Not shown: 1000 unfiltered tcp ports (reset)
+
+    Nmap done: 1 IP address (1 host up) scanned in 4.74 seconds
+
+---
+
+#### 5.2.2. Поддерживаемые IP-протоколы
+
+**Команда:** `nmap -sO -Pn 192.168.1.7`
+
+**Результат:**
+
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 17:02 +0300
+    Nmap scan report for 192.168.1.7
+    Host is up (0.00010s latency).
+    Not shown: 249 closed n/a protocols (proto-unreach)
+    PROTOCOL STATE         SERVICE
+    1        open          icmp
+    2        open|filtered igmp
+    6        open          tcp
+    17       open          udp
+    50       open|filtered esp
+    51       open|filtered ah
+    58       open|filtered ipv6-icmp
+
+    Nmap done: 1 IP address (1 host up) scanned in 7.03 seconds
+
+---
+
+#### 5.2.3. Тихое сканирование портов + версии служб
+
+**Команда:** `nmap -sS -sV -Pn 192.168.1.7`
+
+**Результат:**
+
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 17:03 +0300
+    Nmap scan report for 192.168.1.7
+    Host is up (0.00079s latency).
+    Not shown: 997 closed tcp ports (reset)
+    PORT    STATE SERVICE       VERSION
+    135/tcp open  msrpc         Microsoft Windows RPC
+    139/tcp open  netbios-ssn   Microsoft Windows netbios-ssn
+    445/tcp open  microsoft-ds?
+    Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+    Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+    Nmap done: 1 IP address (1 host up) scanned in 10.92 seconds
+
+---
+
+#### 5.2.4. Определение ОС
+
+**Команда:** `nmap -O -Pn 192.168.1.7`
+
+**Результат:**
+
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 17:03 +0300
+    Nmap scan report for 192.168.1.7
+    Host is up (0.00029s latency).
+    Not shown: 997 closed tcp ports (reset)
+    PORT    STATE SERVICE
+    135/tcp open  msrpc
+    139/tcp open  netbios-ssn
+    445/tcp open  microsoft-ds
+    No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+    TCP/IP fingerprint:
+    OS:SCAN(V=7.993%E=4%D=12/1%OT=135%CT=1%CU=30038%PV=Y%DS=0%DC=L%G=Y%TM=6B0ED
+    OS:3BC%P=i686-pc-windows-windows)SEQ(SP=100%GCD=1%ISR=10D%TI=I%CI=I%TS=A)SE
+    OS:Q(SP=104%GCD=1%ISR=108%TI=I%CI=I%II=I%SS=S%TS=A)SEQ(SP=105%GCD=1%ISR=10B
+    OS:%TI=I%CI=I%TS=A)SEQ(SP=108%GCD=1%ISR=109%TI=I%CI=I%TS=A)SEQ(SP=FD%GCD=1%
+    OS:ISR=10C%TI=I%CI=I%TS=A)OPS(O1=MFFD7NW8ST11%O2=MFFD7NW8ST11%O3=MFFD7NW8NN
+    OS:T11%O4=MFFD7NW8ST11%O5=MFFD7NW8ST11%O6=MFFD7ST11)WIN(W1=FFFF%W2=FFFF%W3=
+    OS:FFFF%W4=FFFF%W5=FFFF%W6=FFFF)ECN(R=Y%DF=Y%T=41%W=FFFF%O=MFFD7NW8NNS%CC=N
+    OS:%Q=)T1(R=Y%DF=Y%T=41%S=O%A=S+%F=AS%RD=0%Q=)T2(R=Y%DF=Y%T=41%W=0%S=Z%A=S%
+    OS:F=AR%O=%RD=0%Q=)T3(R=Y%DF=Y%T=41%W=0%S=Z%A=O%F=AR%O=%RD=0%Q=)T4(R=Y%DF=Y
+    OS:%T=41%W=0%S=A%A=O%F=R%O=%RD=0%Q=)T5(R=Y%DF=Y%T=41%W=0%S=Z%A=S+%F=AR%O=%R
+    OS:D=0%Q=)T6(R=Y%DF=Y%T=41%W=0%S=A%A=O%F=R%O=%RD=0%Q=)T7(R=Y%DF=Y%T=41%W=0%
+    OS:S=Z%A=S+%F=AR%O=%RD=0%Q=)U1(R=Y%DF=N%T=41%IPL=164%UN=0%RIPL=G%RID=G%RIPC
+    OS:K=G%RUCK=G%RUD=G)IE(R=N)IE(R=Y%DFI=N%T=41%CD=Z)
+
+    Network Distance: 0 hops
+
+    OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+    Nmap done: 1 IP address (1 host up) scanned in 16.36 seconds
+
+---
+
+### 5.3. RPC-сканирование (дополнительно)
+
+**Команда:** `nmap -sR -Pn 192.168.1.7`
+
+**Результат:**
+
+    WARNING: -sR is now an alias for -sV and activates version detection as well as RPC scan.
+    Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-01 17:08 +0300
+    Nmap scan report for 192.168.1.7
+    Host is up (0.00051s latency).
+    Not shown: 997 closed tcp ports (reset)
+    PORT    STATE SERVICE       VERSION
+    135/tcp open  msrpc         Microsoft Windows RPC
+    139/tcp open  netbios-ssn   Microsoft Windows netbios-ssn
+    445/tcp open  microsoft-ds?
+    Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+    Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+    Nmap done: 1 IP address (1 host up) scanned in 11.35 seconds
+
+---
+
+### 5.4. Хосты №4 и №5
+
+В сети лаборатории (192.168.1.0/24) обнаружено только 3 активных устройства. Хосты №4 и №5 отсутствуют. Это типично для домашней сети с небольшим количеством подключённых устройств.
+
+---
+
+## Вывод
+
+В ходе лабораторной работы изучена утилита Nmap версии 7.993 и её возможности для сканирования сетей и исследования безопасности.
