@@ -1,0 +1,21 @@
+Вариант 10 — RIP
+
+R1:
+router rip
+ network 10.10.1.0
+ network 10.0.10.0
+
+R2:
+router rip
+ network 10.10.2.0
+ network 10.0.10.0
+
+R3:
+router rip
+ network 10.10.3.0
+ network 10.0.10.0
+
+R4:
+router rip
+ network 10.10.4.0
+ network 10.0.10.0
