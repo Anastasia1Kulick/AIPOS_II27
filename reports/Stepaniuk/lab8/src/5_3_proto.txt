@@ -1,0 +1,2 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:10:46 2026 as: nmap -sO -Pn --host-timeout 45s -oN /tmp/nmap_lab8/5_3_proto.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)

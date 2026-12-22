@@ -1,0 +1,23 @@
+# Nmap 7.94SVN scan initiated Fri Dec 11 09:10:54 2026 as: nmap -O -Pn --top-ports 50 --host-timeout 60s -oN /tmp/nmap_lab8/5_3_os.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000025s latency).
+Not shown: 49 closed tcp ports (reset)
+PORT     STATE SERVICE
+8080/tcp open  http-proxy
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.94SVN%E=4%D=12/11%OT=8080%CT=21%CU=42723%PV=N%DS=0%DC=L%G=Y%TM=
+OS:6B1BBE29%P=x86_64-pc-linux-gnu)SEQ(SP=106%GCD=1%ISR=109%TI=Z%CI=Z%II=I%T
+OS:S=22)OPS(O1=MFFD7ST11NW7%O2=MFFD7ST11NW7%O3=MFFD7NNT11NW7%O4=MFFD7ST11NW
+OS:7%O5=MFFD7ST11NW7%O6=MFFD7ST11)WIN(W1=FFCB%W2=FFCB%W3=FFCB%W4=FFCB%W5=FF
+OS:CB%W6=FFCB)ECN(R=Y%DF=Y%T=7F%W=FFD7%O=MFFD7NNSNW7%CC=Y%Q=)T1(R=Y%DF=Y%T=
+OS:7F%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=7F%W=0%S=A%A=Z%F=R%
+OS:O=%RD=0%Q=)T5(R=Y%DF=Y%T=7F%W=0%S=Z%A=S+%F=AR%O=%RD=0%Q=)T6(R=Y%DF=Y%T=7
+OS:F%W=0%S=A%A=Z%F=R%O=%RD=0%Q=)T7(R=Y%DF=Y%T=7F%W=0%S=Z%A=S+%F=AR%O=%RD=0%
+OS:Q=)U1(R=Y%DF=N%T=7F%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=
+OS:Y%DFI=N%T=7F%CD=S)
+
+Network Distance: 0 hops
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Dec 11 09:11:05 2026 -- 1 IP address (1 host up) scanned in 11.33 seconds
