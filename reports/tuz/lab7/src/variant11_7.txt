@@ -1,0 +1,43 @@
+Вариант 11. Цепочка как в лаб. 6, P4 заменён веб-сервером.
+LAN сервера вынесена в другую сеть (172.16.11.0/24), чтобы RIP с network 11.0.0.0 её не раздавал.
+До сервера все ходят только по default route, который анонсирует R4.
+
+P1  11.11.1.10/24 gw 11.11.1.1  DNS 172.16.11.10
+P2  11.11.2.10/24 gw 11.11.2.1
+P2b 11.11.3.10/24 gw 11.11.3.1
+Web 172.16.11.10/24 gw 172.16.11.1
+HTTP + DNS на Web: www.lab11.local → 172.16.11.10
+
+R1, R2, R3 — интерфейсы и RIP как в lab6/src/variant11.txt
+(R4 Gi0/0 больше не 11.11.4.1).
+
+----- R4 -----
+enable
+configure terminal
+hostname R4
+no ip domain-lookup
+interface GigabitEthernet0/0
+ ip address 172.16.11.1 255.255.255.0
+ no shutdown
+ exit
+interface Serial0/0/0
+ ip address 11.11.34.2 255.255.255.0
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0
+router rip
+ version 2
+ no auto-summary
+ network 11.0.0.0
+ default-information originate
+ exit
+end
+write
+
+Проверка на R1:
+show ip route
+ожидается Gateway of last resort и строка R* 0.0.0.0/0 via 11.11.12.2
+сети 172.16.11.0/24 в таблице быть не должно
+
+P1: ping 172.16.11.10
+P1 Web Browser: http://172.16.11.10
